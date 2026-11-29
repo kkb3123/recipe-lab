@@ -1,0 +1,13 @@
+#nutritionFilters,#recipeNutrition,#mealNutrition{border:1px solid #d9e5cf;border-radius:12px;padding:8px 12px;margin:10px 0;background:#fffdf6;color:#344032;overflow-wrap:anywhere}
+#nutritionFilters summary,#recipeNutrition summary,#mealNutrition summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+#nutritionFilters summary::before,#recipeNutrition summary::before,#mealNutrition summary::before{content:'▸';margin-right:.45em}
+#nutritionFilters[open] summary::before,#recipeNutrition[open] summary::before,#mealNutrition[open] summary::before{content:'▾'}
+.nutrition-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.nutrition-controls label{min-width:0;max-width:100%}
+#nutritionFilters input[type=number]{width:5.5em;min-height:44px}
+#nutritionFilters button,#recipeNutrition select{min-height:44px}
+#recipeNutrition dl,#mealNutrition dl{display:grid;grid-template-columns:minmax(80px,1fr) minmax(100px,2fr);gap:6px}
+#recipeNutrition dd,#mealNutrition dd{margin:0}
+#searchBtn,.navlinks button.active,.chips button.active,.small-chips button.active{background:#4a6d36!important;border-color:#4a6d36!important;color:#fff!important}
+.recipe-info .tag,.detail-head .tag{color:#34542e!important}
+.recipe-info:focus-visible{outline:2px solid #34542e;outline-offset:-3px}

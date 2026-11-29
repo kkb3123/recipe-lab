@@ -1,3 +1,5 @@
+import { recipeNutrition, sumNutrition } from './nutrition-model.js';
+import { renderNutritionValues } from './nutrition.js';
 import { renderQuantityComparison } from './pantry-quantity.js';
 import { fridgeKey, recommendRecipes } from './fridge-model.js';
 import { appendMealShopping, copyPreviousWeek, dateKey, emptyPlan, entriesFor, mealPlanKey, meals, monday, shiftDate, shoppingFor } from './meal-plan-model.js';
@@ -110,6 +112,8 @@ function render() {
   $meal('mealShopping').replaceChildren();
   $meal('mealQuantityComparison').hidden = true;
   $meal('mealShopAdd').disabled = true;
+  $meal('mealNutritionStatus').textContent = '';
+  $meal('mealNutritionValues').replaceChildren();
 }
 
 function selectedDates() {
@@ -217,3 +221,22 @@ $meal('mealReview').onclick = renderShopping;
 $meal('mealScope').onchange = renderShopping;
 $meal('mealShopAdd').onclick = sendShopping;
 modal.addEventListener('keydown', event => { if (event.key === 'Escape') event.stopPropagation(); });
+
+$meal('mealNutritionReview').onclick = () => {
+  const period = $meal('mealNutritionPeriod').value;
+  const date = $meal('mealDate').value || today();
+  const audience = $meal('mealNutritionAudience').value;
+  const dates = period === 'week' ? datesOfWeek() : [date];
+  const entries = entriesFor(plan,dates,recipes).filter(entry => period !== 'meal' ||
+    entry.key === date + '/' + $meal('mealNutritionMeal').value);
+  const results = entries.map(entry => recipeNutrition(entry.recipe,entry.servings,audience));
+  const status = $meal('mealNutritionStatus');
+  if (results.length) {
+    status.textContent = results.length + '끼니 · ' + (audience === 'total' ? '가족 전체 조리량' : '끼니마다 개인 1인분 기준') +
+      ' · 결과는 추정치이며, 미확인 재료나 메뉴가 있으면 확인된 부분만 합산합니다.';
+    renderNutritionValues($meal('mealNutritionValues'),sumNutrition(results));
+  } else {
+    status.textContent = '이 기간에 등록된 식단이 없어요.';
+    $meal('mealNutritionValues').replaceChildren();
+  }
+};
