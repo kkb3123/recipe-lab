@@ -8,6 +8,7 @@ test('ingredient exclusions compose with search and persist and reset',async({pa
   await search.fill('김치우동');
   const card=page.locator('#recipes [data-id="1"]');
   await expect(card).toBeVisible();
+  await page.locator('#searchOptions > summary').click();
   const filters=page.locator('#ingredientExclusions');
   await filters.locator('summary').press('Enter');
   await filters.getByLabel('직접 제외할 재료').fill('우동면');
@@ -16,6 +17,7 @@ test('ingredient exclusions compose with search and persist and reset',async({pa
   await page.reload();
   await search.fill('김치우동');
   await expect(card).toHaveCount(0);
+  await page.locator('#searchOptions > summary').click();
   await filters.locator('summary').click();
   await filters.getByRole('button',{name:'제외 설정 초기화'}).click();
   await expect(card).toBeVisible();

@@ -31,6 +31,7 @@ test('shows known nutrition, scales the whole recipe, and protects original port
 
 test('filters documented and complete values without losing ordinary search', async({page})=>{
   await page.goto('/');
+  await page.locator('#searchOptions > summary').click();
   const filters=page.locator('#nutritionFilters');
   await filters.locator('summary').click();
   await filters.getByLabel('영양정보가 있는 레시피만').check();

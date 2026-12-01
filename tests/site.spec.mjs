@@ -10,16 +10,16 @@ test('lists all recipes, searches, and filters by cuisine and chef', async ({ pa
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  const ranking = page.locator('.hero').getByRole('region', { name: '추천 레시피 TOP 5' });
+  const ranking = page.getByRole('region', { name: '오늘의 추천 요리' });
   await expect(ranking).toBeVisible();
-  await expect(ranking.locator('.rank')).toHaveText(['1', '2', '3', '4', '5']);
+  await expect(ranking.locator('.home-recipe')).toHaveCount(4);
   await expect(page.locator('#popularGrid')).toHaveCount(1);
-  await ranking.getByRole('button').nth(1).click();
+  await ranking.locator('.home-recipe').nth(1).click();
   await expect(page.locator('#detail').getByRole('heading', { name: '김치우동' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('#modal')).not.toHaveClass(/open/);
   const cards = page.locator('#recipes .recipe');
-  await expect(cards).toHaveCount(81);
+  await expect(cards).toHaveCount(85);
   await page.locator('#search').fill('갈배제육볶음');
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toContainText('갈배제육볶음');
@@ -28,14 +28,15 @@ test('lists all recipes, searches, and filters by cuisine and chef', async ({ pa
   await expect(page.locator('#recipeResults + #recipeDiscovery')).toHaveCount(1);
   await page.locator('#search').clear();
   await expect(page.locator('#recipeDiscovery + #recipeResults')).toHaveCount(1);
+  await page.locator('#searchOptions > summary').click();
   await page.locator('#categories').getByRole('button', { name: '한식', exact: true }).click();
   await expect(cards.first()).toBeVisible();
-  expect(await cards.count()).toBeLessThan(81);
+  expect(await cards.count()).toBeLessThan(85);
   await page.locator('#categories').getByRole('button', { name: '전체', exact: true }).click();
   await page.locator('#chefs').getByRole('button', { name: '류수영', exact: true }).click();
-  await expect(cards).toHaveCount(37);
+  await expect(cards).toHaveCount(41);
   await page.locator('#sort').selectOption('quick');
-  await expect(cards).toHaveCount(37);
+  await expect(cards).toHaveCount(41);
   const credits = page.getByRole('link', { name: '사진 출처 및 라이선스' });
   await credits.click();
   await expect(page.getByRole('heading', { name: '사진 출처 및 라이선스' })).toBeVisible();
@@ -90,13 +91,14 @@ test('reads legacy storage, scales recipe, and persists favorites and shopping',
   }
 });
 
-test('preserves mobile navigation and PWA assets without an active service worker', async ({ page, request }, testInfo) => {
+test('uses the mobile recipe navigation and activates the PWA cache', async ({ page, request }, testInfo) => {
   await page.goto('/?pwa=1');
+  await page.keyboard.press('Shift');
   const tabs = page.locator('.mobile-tabs');
   if (testInfo.project.name === 'mobile') {
     await expect(tabs).toBeVisible();
-    await tabs.locator('[data-tab="category"]').click();
-    await expect(page.locator('#categoryGallery')).toBeInViewport();
+    await tabs.locator('[data-tab="recipes"]').click();
+    await expect(tabs.locator('[data-tab="recipes"]')).toHaveAttribute('aria-current','page');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
   } else {
     await expect(tabs).toBeHidden();
@@ -111,7 +113,7 @@ test('preserves mobile navigation and PWA assets without an active service worke
     expect(asset.ok()).toBe(true);
     expect(asset.headers()['content-type']).toBe('image/png');
   }
-  expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
+  await expect.poll(() => page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration())?.active))).toBe(true);
 });
 
 test('exports favorites and restores the existing backup format', async ({ page }, testInfo) => {
@@ -133,7 +135,7 @@ test('exports favorites and restores the existing backup format', async ({ page 
   });
   await reloaded;
   await expect.poll(() => page.evaluate(() => localStorage.getItem('recipeLabFavorites'))).toBe('[2]');
-  const favoritesButton = testInfo.project.name === 'mobile' ? '[data-tab="favorites"]' : '#favBtn';
+  const favoritesButton = testInfo.project.name === 'mobile' ? '.quick-links [data-action="favorites"]' : '#favBtn';
   await page.locator(favoritesButton).click();
   await expect(page.locator('#recipes .recipe')).toHaveCount(1);
   await expect(page.locator('#recipes .recipe')).toHaveAttribute('data-id', '2');

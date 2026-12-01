@@ -45,11 +45,28 @@ test('restores every group from a validated backup and keeps legacy favorite-onl
   writeStorage(a,data);
   const b = memoryStorage();
   importBackup(b,JSON.parse(JSON.stringify(exportBackup(a))));
-  assert.deepEqual(exportBackup(b).data,{...data,recipeLabExclusionsV1:null,recipeLabJournalV1:null});
+  assert.deepEqual(exportBackup(b).data,{...data,recipeLabExclusionsV1:null,recipeLabJournalV1:null,recipeLabCookingSessionsV1:null});
   importBackup(b,{app:'recipe-lab',version:1,favorites:[2]});
-  assert.deepEqual(exportBackup(b).data,{...data,recipeLabFavorites:[2],recipeLabExclusionsV1:null,recipeLabJournalV1:null});
+  assert.deepEqual(exportBackup(b).data,{...data,recipeLabFavorites:[2],recipeLabExclusionsV1:null,recipeLabJournalV1:null,recipeLabCookingSessionsV1:null});
   const broken = {app:'recipe-lab',version:2,data:{...data,recipeLabMealPlanV1:{family:0}}};
   assert.throws(()=>importBackup(b,broken),/손상/);
   assert.throws(()=>importBackup(b,{...broken,version:99}),/지원/);
-  assert.deepEqual(exportBackup(b).data,{...data,recipeLabFavorites:[2],recipeLabExclusionsV1:null,recipeLabJournalV1:null});
+  assert.deepEqual(exportBackup(b).data,{...data,recipeLabFavorites:[2],recipeLabExclusionsV1:null,recipeLabJournalV1:null,recipeLabCookingSessionsV1:null});
+});
+
+test('v4 restores independent cooking clocks and protects a previously deducted session', () => {
+  const storage = memoryStorage();
+  const first = {recipeId:1,token:'first',dataVersion:'ad3',servings:2,step:2,
+    completedSteps:[0,1],deadline:5000,remaining:0,timerEnded:false,deducted:false};
+  const second = {...first,recipeId:2,token:'second',deadline:0,remaining:1200};
+  writeStorage(storage,{recipeLabCookingSessionsV1:{1:first,2:second}});
+  const backup = exportBackup(storage);
+  writeStorage(storage,{recipeLabCookingSessionsV1:{1:{...first,deducted:true}}});
+  importBackup(storage,backup);
+  const restored = exportBackup(storage).data.recipeLabCookingSessionsV1;
+  assert.deepEqual(restored,{1:{...first,deducted:true},2:second});
+  importBackup(storage,{app:'recipe-lab',version:1,favorites:[1]});
+  assert.throws(() => importBackup(storage,{...backup,data:{...backup.data,
+    recipeLabCookingSessionsV1:{1:{...first,deadline:-1}}}}), /손상/);
+  assert.deepEqual(exportBackup(storage).data.recipeLabCookingSessionsV1,restored);
 });

@@ -1,0 +1,67 @@
+:root { --home-ink: #30332e; --home-paper: #fffcf7; --home-accent: #f28c45; --home-green: #e8f2df; }
+html, body { background: var(--home-paper) !important; color: var(--home-ink) !important; }
+header, .mobile-tabs { background: var(--home-paper) !important; }
+main { max-width: 1120px; }
+main .hero { display: block !important; min-height: 0 !important; margin: 16px 0 12px; padding: clamp(18px,4vw,40px) !important; background: var(--home-green) !important; border: 0; border-radius: 16px; box-shadow: none; }
+main .hero::before, main .hero::after { content: none !important; }
+main .hero .hero-copy { padding: 0; }
+main .hero h1 { margin: 0; font-size: clamp(30px,6vw,51px); color: var(--home-ink); letter-spacing: -.045em; }
+main .hero p { margin: .5em 0; color: var(--home-ink); }
+main .hero .hero-pill { background: #fff; color: var(--home-ink); }
+main .search { margin: 0 0 8px; box-shadow: none; border-radius: 14px; }
+.search #searchBtn { background: var(--home-accent); color: #271a11; }
+#searchOptions, #homeMy details { margin-bottom: 12px; }
+#searchOptions summary, #homeMy summary { cursor: pointer; }
+#searchOptions > summary { min-height: 40px; padding: 9px 2px; }
+#searchOptions #categories { margin-top: 6px; }
+main .quick-links { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)) !important; gap: 8px; margin: 10px 0 18px; }
+main .quick-links button { display: grid; justify-items: center; align-content: center; gap: 5px; min-width: 0; min-height: 64px; padding: 6px 2px; background: #fff; color: var(--home-ink); border-radius: 14px; box-shadow: none; }
+main .quick-links svg { color: #8e411c; }
+.home-menu { display: inline-flex; align-items: center; gap: 3px; min-height: 44px; }
+header .nav { gap: 10px; }
+header .navlinks { margin-left: auto; }
+.home-section { margin: 26px 0; }
+.home-section h2 { margin: 0 0 10px; font-size: 20px; }
+.home-recipes { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+.home-recipe { min-width: 0; text-align: left; display: block; padding: 0 0 10px; background: #fff; border: 1px solid #eadfd1; border-radius: 14px; color: var(--home-ink); overflow: hidden; }
+.home-recipe strong, .home-recipe small { display: block; padding: 4px 10px 0; overflow-wrap: anywhere; }
+.home-photo { position: relative; display: grid; place-items: center; aspect-ratio: 3/2; background: var(--home-green); overflow: hidden; color: var(--home-ink); }
+.home-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+.home-photo.has-photo img { visibility: visible; }
+.home-photo.has-photo .food-placeholder { visibility: hidden; }
+#categoryGallery button { min-height: 44px; }
+#resumeAtHome button, #homeMy button { min-height: 44px; }
+#resumeAtHome button { background: var(--home-green); color: var(--home-ink); }
+#homeMy { width: min(92vw,420px); max-height: 88dvh; background: var(--home-paper); color: var(--home-ink); padding: 20px; border: 1px solid #ded1c3; border-radius: 16px; }
+#homeMy::backdrop { background: #24221980; }
+.my-actions { display: grid; gap: 6px; margin-bottom: 12px; }
+.my-actions button { text-align: left; }
+#recipeResults, #categoryHeading { scroll-margin-top: 95px; }
+#recipes .recipe, #recipes .photo { border-radius: 14px; }
+#recipes { content-visibility: auto; contain-intrinsic-size: auto 2400px; }
+:focus-visible { outline: 2px solid #8e411c; outline-offset: 2px; }
+@media (max-width: 700px) {
+  main { padding-bottom: 95px; }
+  header .home-menu { margin-left: auto; }
+  .home-recipes, #recipes.grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  nav.mobile-tabs { padding: 3px 6px max(4px,env(safe-area-inset-bottom)); align-items: stretch; box-shadow: none; }
+  nav.mobile-tabs button { display: grid; gap: 2px; place-content: center; justify-items: center; min-height: 50px; color: var(--home-ink); padding: 3px 0; }
+  nav.mobile-tabs button.active { background: var(--home-green); color: #794022; border-radius: 12px; }
+  body:has(#modal.open) .mobile-tabs, body:has(dialog[open]) .mobile-tabs { visibility: hidden; }
+  .footer { padding-bottom: 70px; }
+}
+@media print { .home-section, #homeMy, #resumeAtHome { display: none; } }
+.home-card { display: grid; position: relative; min-width: 0; }
+.home-recipe { width: 100%; height: 100%; }
+.home-heart { position: absolute; top: 5px; right: 5px; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: #fff; color: #8e411c; font-size: 20px; }
+main .quick-links button span { color: var(--home-ink) !important; font-size: .85rem !important; margin: 0 !important; }
+main .quick-links button { box-shadow: none !important; }
+main .search #searchBtn { background: var(--home-accent) !important; color: #271a11 !important; }
+.home-menu { background: #fff; border: 1px solid #eadfd1; border-radius: 14px; color: var(--home-ink); padding: 4px 10px; }
+.hero-dish { display: none; }
+@media (min-width: 801px) {
+  main .hero { display: grid !important; grid-template-columns: 1fr 38%; align-items: center; padding-block: 18px !important; }
+  .hero-dish { display: block; }
+  .hero-dish img { display: block; width: 100%; height: 158px; object-fit: cover; border-radius: 14px; }
+}
+main .hero .hero-pill { display: inline-flex; align-items: center; min-height: 27px; }

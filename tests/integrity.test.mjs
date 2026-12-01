@@ -7,8 +7,9 @@ const read = path => readFileSync(new URL(path, import.meta.url));
 const hash = data => createHash('sha256').update(data).digest('hex');
 const recordHash = data => hash(JSON.stringify(data));
 const html = read('../public/index.html').toString();
-const recipes = JSON.parse(html.match(/^const R=(.*);$/m)[1]);
-const photos = JSON.parse(html.match(/^const REVIEWED_PHOTOS = Object.freeze\((.*)\);$/m)[1]);
+const catalog = read('../public/recipe-catalog.js').toString();
+const recipes = JSON.parse(catalog.match(/^const R=(.*);$/m)[1]);
+const photos = JSON.parse(catalog.match(/^const REVIEWED_PHOTOS = Object.freeze\((.*)\);$/m)[1]);
 const baseline = JSON.parse(read('./baseline.json'));
 // Ignore spacing, punctuation, and presentation variants in titles.
 const normalized = name => name.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
@@ -46,7 +47,10 @@ test('publishes only attributed photo thumbnails and includes every referenced l
   const credits = read('../public/photo-credits.html').toString();
   const publicEntries = readdirSync(new URL('../public/', import.meta.url), { recursive: true });
   const images = publicEntries.filter(path => /\.(?:avif|bmp|gif|jpe?g|webp)$/i.test(path));
-  assert.deepEqual(images.sort(), Object.values(photos).map(photo => photo.thumbnail).sort());
+  const firstCard = 'assets/recipe-3-card.webp';
+  assert.deepEqual(images.sort(), [...Object.values(photos).map(photo => photo.thumbnail), firstCard].sort());
+  assert.ok(html.includes(firstCard) && photos[3].license);
+  assert.ok(read('../public/' + firstCard).length < 40_000);
   assert.doesNotMatch(html, /photos\//);
   assert.match(html, /href="photo-credits\.html"/);
   for (const [id, photo] of Object.entries(photos)) {

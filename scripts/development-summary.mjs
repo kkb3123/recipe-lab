@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const { version } = JSON.parse(read('../package.json'));
-const recipes = JSON.parse(read('../public/index.html').match(/^const R=(.*);$/m)[1]);
+const recipes = JSON.parse(read('../public/recipe-catalog.js').match(/^const R=(.*);$/m)[1]);
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const sha = git('rev-parse', 'HEAD');
 const base = process.env.PR_BASE || process.env.PUSH_BASE || '';

@@ -68,7 +68,8 @@ test('resumed completion never deducts pantry ingredients twice',async({page})=>
   await apply.click();
   await expect(apply).toBeDisabled();
   await page.reload();
-  await page.locator('#openCookingHistory').click();
+  await page.locator('.home-menu').click();
+  await page.getByRole('button',{name:'요리 세션 기록'}).click();
   await page.getByRole('button',{name:'만원찜닭 이어하기'}).click();
   await expect(apply).toBeDisabled();
   await expect(cook.locator('#cookingStockReview')).toContainText('재료 차감이 이미 완료');
@@ -85,7 +86,7 @@ test('reports the right source and cooking stage and fits 360, 390 and 412 pixel
   await report.getByLabel('사용자 메모').fill('양념을 다시 확인하고 싶어요.');
   const output=await report.getByLabel('보고서 내용').inputValue();
   expect(output).toContain('레시피 ID · 78');
-  expect(output).toContain('앱 버전 · 1.7.0-dev.3');
+  expect(output).toContain('앱 버전 · 1.8.0-dev.1');
   expect(output).toContain('id=1362328');
   expect(output).toContain('문제 단계 · 조리 2단계');
   expect(output).toContain('양념을 다시 확인하고 싶어요.');

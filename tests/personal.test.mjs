@@ -21,8 +21,10 @@ test('backs up personal data in v3 and preserves it when restoring v2 or favorit
   const prefs=[{kind:'ingredient',label:'양파'}];
   api.setItem(journalKey,JSON.stringify(records));
   api.setItem(exclusionKey,JSON.stringify(prefs));
-  const v3=exportBackup(api);
-  assert.equal(v3.version,3);
+  const exported=exportBackup(api);
+  assert.equal(exported.version,4);
+  const {recipeLabCookingSessionsV1,...v3data}=exported.data;
+  const v3={...exported,version:3,data:v3data};
   const { [journalKey]:oldJournal, [exclusionKey]:oldPrefs, ...v2data }=v3.data;
   importBackup(api,{app:'recipe-lab',version:2,data:v2data});
   importBackup(api,{app:'recipe-lab',version:1,favorites:[1]});
