@@ -88,7 +88,10 @@ test('backs up, validates and restores all data while rejecting malformed files'
   expect(await invalidNotice).toContain('손상');
   expect(await page.evaluate(()=>localStorage.getItem('recipeLabFavorites'))).toBe('[2]');
   page.once('dialog',dialog=>dialog.accept());
-  await page.locator('#allDataFile').setInputFiles(backup);
-  await expect.poll(() => page.evaluate(()=>localStorage.getItem('recipeLabFavorites'))).toBe('[1]');
+  await Promise.all([
+    page.waitForEvent('framenavigated', frame => frame === page.mainFrame()),
+    page.locator('#allDataFile').setInputFiles(backup),
+  ]);
   await expect(page.locator('#recipes [data-id="1"] .heart')).toHaveClass(/saved/);
+  expect(await page.evaluate(()=>localStorage.getItem('recipeLabFavorites'))).toBe('[1]');
 });
