@@ -65,3 +65,7 @@ main .search #searchBtn { background: var(--home-accent) !important; color: #271
   .hero-dish img { display: block; width: 100%; height: 158px; object-fit: cover; border-radius: 14px; }
 }
 main .hero .hero-pill { display: inline-flex; align-items: center; min-height: 27px; }
+@media (max-width: 700px) {
+  nav.mobile-tabs button span { font-size: .75rem; line-height: 1.2; font-weight: 700; white-space: nowrap; }
+  nav.mobile-tabs button svg { width: 21px; height: 21px; }
+}
