@@ -190,16 +190,35 @@ export function renderCookingStock(target, items, receipt) {
   const note = document.createElement('p');
   note.setAttribute('role','status');
   note.textContent = '선택 재료와 수량·단위가 확인되지 않은 재료는 직접 확인해 주세요.';
-  const apply = button('확인 가능한 사용량 차감', () => {
+  const apply = button('확인 가능한 사용량 차감', async () => {
     const result = deductKnownStock(state(),items);
     if (!result.count) { note.textContent = '차감할 수 있는 재료가 없어요.'; return; }
     if (!confirm('기록된 보유량이 충분하고 단위가 맞는 필수 재료 ' + result.count + '종을 냉장고에서 차감할까요?')) return;
     try {
-      saveStock(result.state);
-      apply.disabled = true;
-      note.textContent = result.count + '종의 사용량을 차감했어요.';
+      const commit = () => {
+        const updates = receipt.prepare();
+        if (!updates) {
+          apply.disabled = true;
+          note.textContent = '이미 차감했거나 요리 기록을 확인할 수 없어요.';
+          return;
+        }
+        const fresh = deductKnownStock(state(),items);
+        if (fresh.count !== result.count) {
+          note.textContent = '냉장고 수량이 바뀌었어요. 차감할 재료를 다시 확인해 주세요.';
+          return;
+        }
+        writeStorage(localStorage,{[quantityKey]:fresh.state,...updates});
+        receipt.saved();
+        window.dispatchEvent(new Event('recipe-pantry-updated'));
+        apply.disabled = true;
+        note.textContent = fresh.count + '종의 사용량을 차감했어요.';
+      };
+      if (navigator.locks) await navigator.locks.request('recipe-lab-cooking-deduction',commit);
+      else commit();
     } catch { note.textContent = '냉장고에 저장하지 못했어요.'; }
   });
+  apply.disabled = Boolean(receipt.deducted);
+  if (receipt.deducted) note.textContent = '이 요리 기록에 대한 재료 차감이 이미 완료됐어요.';
   target.replaceChildren(heading,comparison,apply,note);
 }
 

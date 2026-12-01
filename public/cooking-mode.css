@@ -24,3 +24,12 @@
 #cookingWakeStatus { font-size: 13px; }
 .cooking-nav { position: sticky; bottom: -1px; padding: 8px 0 0; background: #fffdf7; }
 .cooking-nav button { flex: 1; }
+
+#cookingHistory,#cookingIssue{width:min(600px,calc(100% - 20px));max-height:calc(100dvh - 20px);overflow:auto;padding:18px;border:1px solid #dce4d2;border-radius:16px;background:#fffdf7;color:#344032}
+#cookingHistory::backdrop,#cookingIssue::backdrop{background:rgb(34 41 30 / 55%)}
+#cookingHistory button,#cookingIssue :is(button,select,textarea){min-height:44px;padding:8px 10px;max-width:100%;border:1px solid #d9e4cc;border-radius:9px;color:#344032;background:#fff}
+#cookingHistory li{margin:10px 0;overflow-wrap:anywhere}
+#cookingHistory li button{margin:4px}
+#cookingIssue textarea{display:block;width:100%;margin:4px 0 10px;resize:vertical}
+#cookingIssue label{display:block;margin-top:8px}
+.cooking-timer-note,#cookingSavedProgress,#cookingSaveStatus{font-size:.9rem}
