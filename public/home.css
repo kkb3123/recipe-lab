@@ -5,9 +5,9 @@ main { max-width: 1120px; }
 main .hero { display: block !important; min-height: 0 !important; margin: 16px 0 12px; padding: clamp(18px,4vw,40px) !important; background: var(--home-apricot) !important; border: 0; border-radius: 16px; box-shadow: none; }
 main .hero::before, main .hero::after { content: none !important; }
 main .hero .hero-copy { padding: 0; }
-main .hero h1 { margin: 0; font-size: clamp(30px,6vw,51px); color: var(--home-ink); letter-spacing: -.045em; }
-main .hero p { margin: .5em 0; color: var(--home-ink); }
-main .hero .hero-pill { background: #fff; color: var(--home-ink); }
+main .hero h1 { margin: 0; font-size: clamp(30px,6vw,51px); color: var(--home-ink) !important; letter-spacing: -.045em; }
+main .hero p { margin: .5em 0; color: var(--home-ink) !important; }
+main .hero .hero-pill { background: #fff !important; color: var(--home-ink) !important; }
 main .search { margin: 0 0 8px; box-shadow: none; border-radius: 14px; }
 .search #searchBtn { background: var(--home-accent); color: #271a11; }
 #searchOptions, #homeMy details { margin-bottom: 12px; }
@@ -75,3 +75,5 @@ main .hero .hero-pill { display: inline-flex; align-items: center; min-height: 2
 .ingredient-time-filters input { min-width: 0; max-width: 100%; min-height: 44px; }
 main #categoryGallery button { background: #fff; color: var(--home-ink); border-color: #bb8e70; }
 main #types button.active { background: var(--home-apricot); color: var(--home-ink); border-color: #a3623d; }
+
+header .navlinks button.active { background: var(--home-accent) !important; color: var(--home-ink) !important; }
