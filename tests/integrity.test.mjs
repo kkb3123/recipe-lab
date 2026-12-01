@@ -49,7 +49,7 @@ test('publishes only attributed photo thumbnails and includes every referenced l
   assert.deepEqual(images.sort(), Object.values(photos).map(photo => photo.thumbnail).sort());
   assert.doesNotMatch(html, /photos\//);
   assert.match(html, /href="photo-credits\.html"/);
-  for (const id of [41, 45, 46, 47, 48, 49, 50]) {
+  for (const id of [41, 50]) {
     assert.equal(photos[id], undefined, `Photo ${id} is on hold`);
   }
   for (const [id, photo] of Object.entries(photos)) {
@@ -80,9 +80,13 @@ test('publishes only attributed photo thumbnails and includes every referenced l
 });
 
 function assertNewRecipe(recipe, photo) {
-  for (const field of ['name', 'chef', 'difficulty', 'sourceTitle', 'tip', 'sourceNote']) {
+  for (const field of ['name', 'difficulty', 'sourceTitle', 'tip', 'sourceNote']) {
     assert.ok(typeof recipe[field] === 'string' && recipe[field].trim(), `Missing ${field}`);
   }
+  if (recipe.recreation) {
+    assert.equal(recipe.chef, '', 'Do not attribute a reconstruction to the original chef');
+    assert.match(recipe.sourceNote, /가정용 재현/);
+  } else assert.ok(recipe.chef?.trim(), 'Missing chef');
   assert.ok(Number.isInteger(recipe.id) && recipe.id > 0, 'Invalid ID');
   assert.ok((recipe.baseServings === null && /인분.*미기재/.test(recipe.sourceNote)) || (Number.isInteger(recipe.baseServings) && recipe.baseServings > 0), 'Missing serving count');
   assert.ok(Number.isFinite(recipe.time) && recipe.time > 0, 'Missing cooking time');

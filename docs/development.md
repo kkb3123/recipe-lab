@@ -1,8 +1,11 @@
 # 레시피 연구소 개발 현황
 
-**1.6.0-dev.1 · 레시피 74개 · 2026년 11월 29일**
+**1.7.0-dev.1 · 레시피 78개 · 2026년 12월 1일**
 
-시작점은 `main`의 `17ca595`(1.5.0-dev.1, 71개)입니다. 직전 원격 검증은 45개를 통과했습니다. [직전 Actions](https://github.com/kkb3123/recipe-lab/actions/runs/46151369784) · [개발 미리보기](https://dev--fanciful-wisp-355a46.netlify.app/)
+기준은 1.6.0-dev.1의 `62e891b`이며 1.7 진행 브랜치는 없었습니다. [기준 Verify #25](https://github.com/kkb3123/recipe-lab/actions/runs/46269222490)
+
+- 평생육개장, 15분 사골떡국, 두부김치의 KBS 원문을 확인했습니다. 성시경 스타일 미원 수육은 출처와 가정용 재현 계량을 구분해 ID 75로 등록했습니다. [원문과 대기 상태](recipe-queue.md)
+- 이전 미등록 사진 5개와 신규 4개에 AI 참고 이미지를 표시했습니다. [사진 기록](recipe-photo-queue.md)
 
 ## 1.6.0-dev.1 업데이트
 
