@@ -33,3 +33,15 @@
 #cookingIssue textarea{display:block;width:100%;margin:4px 0 10px;resize:vertical}
 #cookingIssue label{display:block;margin-top:8px}
 .cooking-timer-note,#cookingSavedProgress,#cookingSaveStatus{font-size:.9rem}
+#ingredientExclusions,#allergenDetails{border:1px solid #d9e5cf;border-radius:12px;padding:8px 12px;margin:10px 0;background:#fffdf6;color:#344032;overflow-wrap:anywhere}
+#ingredientExclusions summary,#allergenDetails summary{min-height:44px;display:flex;align-items:center;font-weight:bold;cursor:pointer}
+#ingredientExclusions summary::before,#allergenDetails summary::before{content:'▸';margin-right:.45em}
+#ingredientExclusions[open] summary::before,#allergenDetails[open] summary::before{content:'▾'}
+#recipeJournal{width:min(620px,calc(100% - 20px));max-height:calc(100dvh - 20px);overflow:auto;padding:18px;border:1px solid #dce4d2;border-radius:16px;background:#fffdf7;color:#344032}
+#recipeJournal::backdrop{background:rgb(34 41 30 / 55%)}
+#recipeJournal :is(button,input:not([type=checkbox]),select,textarea),#ingredientExclusions :is(button,input,select){max-width:100%;min-height:44px;border:1px solid #d9e4cc;padding:8px;border-radius:8px;color:#344032;background:white;margin:3px}
+#recipeJournal label:not(:has(input)){display:block}
+#recipeJournal textarea{width:100%;min-height:80px}
+#journalList li{overflow-wrap:anywhere;margin:12px 0}
+#journalList p{white-space:pre-wrap}
+#recipeJournal :focus-visible,#ingredientExclusions :focus-visible{outline:2px solid #34542e;outline-offset:2px}

@@ -45,11 +45,11 @@ test('restores every group from a validated backup and keeps legacy favorite-onl
   writeStorage(a,data);
   const b = memoryStorage();
   importBackup(b,JSON.parse(JSON.stringify(exportBackup(a))));
-  assert.deepEqual(exportBackup(b).data,data);
+  assert.deepEqual(exportBackup(b).data,{...data,recipeLabExclusionsV1:null,recipeLabJournalV1:null});
   importBackup(b,{app:'recipe-lab',version:1,favorites:[2]});
-  assert.deepEqual(exportBackup(b).data,{...data,recipeLabFavorites:[2]});
+  assert.deepEqual(exportBackup(b).data,{...data,recipeLabFavorites:[2],recipeLabExclusionsV1:null,recipeLabJournalV1:null});
   const broken = {app:'recipe-lab',version:2,data:{...data,recipeLabMealPlanV1:{family:0}}};
   assert.throws(()=>importBackup(b,broken),/손상/);
   assert.throws(()=>importBackup(b,{...broken,version:99}),/지원/);
-  assert.deepEqual(exportBackup(b).data,{...data,recipeLabFavorites:[2]});
+  assert.deepEqual(exportBackup(b).data,{...data,recipeLabFavorites:[2],recipeLabExclusionsV1:null,recipeLabJournalV1:null});
 });

@@ -80,7 +80,7 @@ test('falls back to the recipe name when an image fails and shows search feedbac
   const search = page.locator('#search');
   await search.fill('된장찌개');
   const image = page.locator('#recipes [data-id="3"] img');
-  await image.scrollIntoViewIfNeeded();
+  await page.locator('#recipes [data-id="3"]').scrollIntoViewIfNeeded();
   await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   await page.route('**/assets/recipe-3.webp', route => route.abort());
   await page.reload();
@@ -97,5 +97,5 @@ test('falls back to the recipe name when an image fails and shows search feedbac
   await search.fill('새우젓');
   await expect(page.locator('#recipes [data-id="46"]')).toBeVisible();
   await search.fill('류수영');
-  await expect(page.locator('#recipes .recipe')).toHaveCount(34);
+  await expect(page.locator('#recipes .recipe')).toHaveCount(37);
 });

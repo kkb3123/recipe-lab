@@ -229,7 +229,7 @@ byId('backupAllData').onclick = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'recipe-lab-backup-v2.json';
+    link.download = 'recipe-lab-backup-v3.json';
     link.click();
     setTimeout(() => URL.revokeObjectURL(url),1000);
   } catch { alert('저장된 데이터를 백업하지 못했어요.'); }
@@ -242,7 +242,7 @@ byId('allDataFile').onchange = async event => {
     if (file.size > 5_000_000) throw Error('백업 파일이 너무 큽니다.');
     const backup = JSON.parse(await file.text());
     validateBackup(backup);
-    const scope = backup.version === 1 ? '즐겨찾기만' : '즐겨찾기·장보기·냉장고·식단을 모두';
+    const scope = backup.version === 1 ? '즐겨찾기만' : backup.version === 2 ? '즐겨찾기·장보기·냉장고·식단을' : '즐겨찾기·장보기·냉장고·식단·제외 설정·개인 기록을';
     if (!confirm(scope + ' 백업 파일 기준으로 덮어쓸까요? 파일에 저장되지 않은 항목은 비웁니다.')) return;
     importBackup(localStorage,backup);
     location.reload();

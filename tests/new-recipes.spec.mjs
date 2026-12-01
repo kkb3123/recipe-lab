@@ -14,7 +14,7 @@ test('new recipes show their official sources, local generated images and scaled
     const card = page.locator(`#recipes [data-id="${recipe.id}"]`);
     await expect(card.getByText('AI 생성 참고 이미지', { exact: true })).toBeVisible();
     const image = card.locator('img');
-    await image.scrollIntoViewIfNeeded();
+    await card.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
     await card.locator('.recipe-info').click();
     await expect(page.locator('#detail .source-link')).toHaveAttribute('href', new RegExp('^https://pbbs\\.kbs\\.co\\.kr/clip/read\\.html.*&id=' + recipe.source));

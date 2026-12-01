@@ -43,6 +43,9 @@ function showStep({ focus = false } = {}) {
   find('#cookingIngredientSection').hidden = complete;
   const review = find('#cookingStockReview');
   review.hidden = !complete;
+  const journalButton = find('#cookingJournal');
+  journalButton.hidden = !complete;
+  journalButton.onclick = () => window.openCompletedRecipeJournal(recipe.id);
   if (complete) renderCookingStock(review,usageFromRecipe(recipe,cookingServings),stockReceipt);
   find('#cookingSavedProgress').textContent = '완료 단계 ' + session.completedSteps.length + ' / ' + recipe.steps.length;
   ingredients.replaceChildren();
