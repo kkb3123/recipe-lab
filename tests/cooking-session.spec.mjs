@@ -86,7 +86,7 @@ test('reports the right source and cooking stage and fits 360, 390 and 412 pixel
   await report.getByLabel('사용자 메모').fill('양념을 다시 확인하고 싶어요.');
   const output=await report.getByLabel('보고서 내용').inputValue();
   expect(output).toContain('레시피 ID · 78');
-  expect(output).toContain('앱 버전 · 1.8.0-dev.1');
+  expect(output).toContain('앱 버전 · 1.8.0-dev.2');
   expect(output).toContain('id=1362328');
   expect(output).toContain('문제 단계 · 조리 2단계');
   expect(output).toContain('양념을 다시 확인하고 싶어요.');

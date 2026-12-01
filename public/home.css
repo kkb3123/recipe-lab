@@ -1,8 +1,8 @@
-:root { --home-ink: #30332e; --home-paper: #fffcf7; --home-accent: #f28c45; --home-green: #e8f2df; }
+:root { --home-ink: #30332e; --home-paper: #fffcf7; --home-accent: #f28c45; --home-apricot: #fadcc5; }
 html, body { background: var(--home-paper) !important; color: var(--home-ink) !important; }
 header, .mobile-tabs { background: var(--home-paper) !important; }
 main { max-width: 1120px; }
-main .hero { display: block !important; min-height: 0 !important; margin: 16px 0 12px; padding: clamp(18px,4vw,40px) !important; background: var(--home-green) !important; border: 0; border-radius: 16px; box-shadow: none; }
+main .hero { display: block !important; min-height: 0 !important; margin: 16px 0 12px; padding: clamp(18px,4vw,40px) !important; background: var(--home-apricot) !important; border: 0; border-radius: 16px; box-shadow: none; }
 main .hero::before, main .hero::after { content: none !important; }
 main .hero .hero-copy { padding: 0; }
 main .hero h1 { margin: 0; font-size: clamp(30px,6vw,51px); color: var(--home-ink); letter-spacing: -.045em; }
@@ -25,13 +25,13 @@ header .navlinks { margin-left: auto; }
 .home-recipes { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
 .home-recipe { min-width: 0; text-align: left; display: block; padding: 0 0 10px; background: #fff; border: 1px solid #eadfd1; border-radius: 14px; color: var(--home-ink); overflow: hidden; }
 .home-recipe strong, .home-recipe small { display: block; padding: 4px 10px 0; overflow-wrap: anywhere; }
-.home-photo { position: relative; display: grid; place-items: center; aspect-ratio: 3/2; background: var(--home-green); overflow: hidden; color: var(--home-ink); }
+.home-photo { position: relative; display: grid; place-items: center; aspect-ratio: 3/2; background: var(--home-apricot); overflow: hidden; color: var(--home-ink); }
 .home-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
 .home-photo.has-photo img { visibility: visible; }
 .home-photo.has-photo .food-placeholder { visibility: hidden; }
 #categoryGallery button { min-height: 44px; }
 #resumeAtHome button, #homeMy button { min-height: 44px; }
-#resumeAtHome button { background: var(--home-green); color: var(--home-ink); }
+#resumeAtHome button { background: var(--home-apricot); color: var(--home-ink); }
 #homeMy { width: min(92vw,420px); max-height: 88dvh; background: var(--home-paper); color: var(--home-ink); padding: 20px; border: 1px solid #ded1c3; border-radius: 16px; }
 #homeMy::backdrop { background: #24221980; }
 .my-actions { display: grid; gap: 6px; margin-bottom: 12px; }
@@ -46,7 +46,7 @@ header .navlinks { margin-left: auto; }
   .home-recipes, #recipes.grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
   nav.mobile-tabs { padding: 3px 6px max(4px,env(safe-area-inset-bottom)); align-items: stretch; box-shadow: none; }
   nav.mobile-tabs button { display: grid; gap: 2px; place-content: center; justify-items: center; min-height: 50px; color: var(--home-ink); padding: 3px 0; }
-  nav.mobile-tabs button.active { background: var(--home-green); color: #794022; border-radius: 12px; }
+  nav.mobile-tabs button.active { background: var(--home-apricot); color: #794022; border-radius: 12px; }
   body:has(#modal.open) .mobile-tabs, body:has(dialog[open]) .mobile-tabs { visibility: hidden; }
   .footer { padding-bottom: 70px; }
 }
@@ -69,3 +69,9 @@ main .hero .hero-pill { display: inline-flex; align-items: center; min-height: 2
   nav.mobile-tabs button span { font-size: .75rem; line-height: 1.2; font-weight: 700; white-space: nowrap; }
   nav.mobile-tabs button svg { width: 21px; height: 21px; }
 }
+
+.ingredient-time-filters { display: flex; flex-wrap: wrap; gap: .75rem; margin: .75rem 0; }
+.ingredient-time-filters label { display: grid; gap: .25rem; max-width: 100%; }
+.ingredient-time-filters input { min-width: 0; max-width: 100%; min-height: 44px; }
+main #categoryGallery button { background: #fff; color: var(--home-ink); border-color: #bb8e70; }
+main #types button.active { background: var(--home-apricot); color: var(--home-ink); border-color: #a3623d; }

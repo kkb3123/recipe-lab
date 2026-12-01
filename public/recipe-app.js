@@ -42,7 +42,7 @@ function loadPhotos(list){
  });
 }
 
-const $=id=>document.getElementById(id);let country='전체',type='전체',chef='전체',favsOnly=false,selected=null,servings=2;const cats=['전체','한식','일식','중식','양식'];const chefs=['전체','정호영','백종원','류수영','이연복','최현석','성시경','강레오','김강우'];const types=['전체','면','밥','국·찌개','고기','반찬','간식'];let favorites;try{favorites=JSON.parse(localStorage.getItem('recipeLabFavorites')||'[]')}catch{favorites=[]}const save=()=>{try{localStorage.setItem('recipeLabFavorites',JSON.stringify(favorites))}catch{}};function chips(id,values,current,onSelect){
+const $=id=>document.getElementById(id);let country='전체',type='전체',chef='전체',favsOnly=false,selected=null,servings=2;const cats=['전체','한식','일식','중식','양식'];const chefs=['전체','정호영','백종원','류수영','이연복','최현석','성시경','강레오','김강우'];const types=['전체',...Object.keys(primaryCategoryGroups)];let favorites;try{favorites=JSON.parse(localStorage.getItem('recipeLabFavorites')||'[]')}catch{favorites=[]}const save=()=>{try{localStorage.setItem('recipeLabFavorites',JSON.stringify(favorites))}catch{}};function chips(id,values,current,onSelect){
  const group=$(id);
  if(!group.firstElementChild){
    group.innerHTML=values.map(value=>`<button type="button" data-value="${value}">${value}</button>`).join('');
@@ -63,15 +63,17 @@ const recipeSearchIndex = new Map();
 function matchesRecipeQuery(recipe,query,compact){
  let indexed=recipeSearchIndex.get(recipe.id);
  if(!indexed){
-   const text=[recipe.name,recipe.country,recipe.type,recipe.chef||'',recipeSearchAliases[recipe.id]||'',...recipe.ingredients.map(item=>item.name)].join(' ').toLowerCase();
+   const text=[recipe.name,recipe.country,recipe.type,primaryCategoryById.get(recipe.id),recipe.chef||'',recipeSearchAliases[recipe.id]||'',...recipe.ingredients.map(item=>item.name)].join(' ').toLowerCase();
    indexed={text,compact:searchKey(text)};
    recipeSearchIndex.set(recipe.id,indexed);
  }
  return indexed.text.includes(query)||Boolean(compact&&indexed.compact.includes(compact));
 }
 function draw(){chips('categories',cats,country,v=>{country=v;favsOnly=false;updateNav();draw()});chips('chefs',chefs,chef,v=>{chef=v;favsOnly=false;updateNav();draw()});chips('types',types,type,v=>{type=v;draw()});const q=$('search').value.trim().toLowerCase(), compact=searchKey(q);
- positionRecipeResults(Boolean(q)||($('searchOptions').open && (Boolean(window.nutritionFilterActive?.())||Boolean(window.recipeExclusionsActive?.()))));
- let list=R.filter(r=>(window.recipeMeetsNutrition?.(r)??true)&&(window.recipeMeetsExclusions?.(r)??true)&&(country==='전체'||r.country===country)&&(type==='전체'||r.type===type)&&(chef==='전체'||r.chef===chef)&&(!favsOnly||favorites.includes(r.id))&&(!q||matchesRecipeQuery(r,q,compact)));if($('sort').value==='quick')list.sort((a,b)=>a.time-b.time);if($('sort').value==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ko'));$('listTitle').textContent=q||window.nutritionFilterActive?.()||window.recipeExclusionsActive?.()?'검색 결과':favsOnly?'내 즐겨찾기':chef!=='전체'?chef+' 레시피':country==='전체'?'모든 레시피':country+' 레시피';$('count').textContent=list.length+'개의 레시피';$('recipes').innerHTML=list.map(r=>`<article class="recipe" data-id="${r.id}"><div class="visual" data-photo="${r.id}"><span class="food-placeholder">${r.name}</span>${REVIEWED_PHOTOS[r.id]?'':''}<button class="heart ${favorites.includes(r.id)?'saved':''}" data-fav="${r.id}" aria-label="즐겨찾기">${favorites.includes(r.id)?'♥':'♡'}</button></div><div class="recipe-info" tabindex="0" role="button"><span class="tag">${r.country} · ${r.type}${r.chef?' · '+r.chef:''}</span><h3>${r.name}</h3>${r.recreation?'<small>가정용 재현</small>':''}${window.exclusionReviewNeeded?.(r)?'<small>제외 재료 확인 필요</small>':''}<p>⏱ ${r.time}분 · ${r.difficulty||'쉬운 가정식'}</p>${REVIEWED_PHOTOS[r.id]?.rights==='ai-generated'?'<small>AI 생성 참고 이미지</small>':''}</div></article>`).join('');$('empty').classList.toggle('hidden',list.length>0);loadPhotos(list);$('recipes').querySelectorAll('.recipe').forEach(el=>{el.onclick=e=>{if(e.target.closest('[data-fav]')){toggleFav(+el.dataset.id);return}openRecipe(+el.dataset.id)};el.querySelector('.recipe-info').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRecipe(+el.dataset.id)}}})}function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();draw();syncHomeFavorites();if(selected?.id===id)detail()}function fmt(n){return Number(n.toFixed(2)).toLocaleString('ko-KR')}function recipeAmount(recipe,ingredient,portion){
+ const ingredient=searchKey($('ingredientFilter').value.trim());
+ const maxMinutes=$('timeFilter').valueAsNumber;
+ positionRecipeResults(Boolean(q||ingredient||Number.isFinite(maxMinutes))||($('searchOptions').open && (Boolean(window.nutritionFilterActive?.())||Boolean(window.recipeExclusionsActive?.()))));
+ let list=R.filter(r=>(window.recipeMeetsNutrition?.(r)??true)&&(window.recipeMeetsExclusions?.(r)??true)&&(country==='전체'||r.country===country)&&(type==='전체'||primaryCategoryById.get(r.id)===type)&&(chef==='전체'||r.chef===chef)&&(!favsOnly||favorites.includes(r.id))&&(!q||matchesRecipeQuery(r,q,compact))&&(!ingredient||r.ingredients.some(item=>searchKey(item.name).includes(ingredient)))&&(!Number.isFinite(maxMinutes)||(Number.isFinite(r.time)&&r.time<=maxMinutes)));if($('sort').value==='quick')list.sort((a,b)=>a.time-b.time);if($('sort').value==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ko'));$('listTitle').textContent=(q||ingredient||Number.isFinite(maxMinutes))||window.nutritionFilterActive?.()||window.recipeExclusionsActive?.()?'검색 결과':favsOnly?'내 즐겨찾기':chef!=='전체'?chef+' 레시피':type!=='전체'?type:country==='전체'?'모든 레시피':country+' 레시피';$('count').textContent=list.length+'개의 레시피';$('recipes').innerHTML=list.map(r=>`<article class="recipe" data-id="${r.id}"><div class="visual" data-photo="${r.id}"><span class="food-placeholder">${r.name}</span>${REVIEWED_PHOTOS[r.id]?'':''}<button class="heart ${favorites.includes(r.id)?'saved':''}" data-fav="${r.id}" aria-label="즐겨찾기">${favorites.includes(r.id)?'♥':'♡'}</button></div><div class="recipe-info" tabindex="0" role="button"><span class="tag">${r.country} · ${primaryCategoryById.get(r.id)}${r.chef?' · '+r.chef:''}</span><h3>${r.name}</h3>${r.recreation?'<small>가정용 재현</small>':''}${window.exclusionReviewNeeded?.(r)?'<small>제외 재료 확인 필요</small>':''}<p>⏱ ${r.time}분 · ${r.difficulty||'쉬운 가정식'}</p>${REVIEWED_PHOTOS[r.id]?.rights==='ai-generated'?'<small>AI 생성 참고 이미지</small>':''}</div></article>`).join('');$('empty').classList.toggle('hidden',list.length>0);loadPhotos(list);$('recipes').querySelectorAll('.recipe').forEach(el=>{el.onclick=e=>{if(e.target.closest('[data-fav]')){toggleFav(+el.dataset.id);return}openRecipe(+el.dataset.id)};el.querySelector('.recipe-info').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRecipe(+el.dataset.id)}}})}function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();draw();syncHomeFavorites();if(selected?.id===id)detail()}function fmt(n){return Number(n.toFixed(2)).toLocaleString('ko-KR')}function recipeAmount(recipe,ingredient,portion){
  return ingredient.amount===null?null:recipe.baseServings===null?ingredient.amount:ingredient.amount*portion/(recipe.baseServings||1);
 }
 function recipeQuantity(recipe,ingredient,portion){
@@ -81,7 +83,7 @@ function recipeQuantity(recipe,ingredient,portion){
 function recipePortion(recipe,portion){
  return recipe.baseServings===null?'방송 원본 분량':portion+'인분';
 }
-function detail(){let r=selected;$('detail').innerHTML=`<div class="detail-photo" data-photo="${r.id}"><span class="food-placeholder">${r.name}</span>${REVIEWED_PHOTOS[r.id]?'':''}</div><div class="detail-head"><span class="tag">${r.country} · ${r.type}${r.chef?' · '+r.chef:''}</span><h2>${r.name}</h2><div class="detail-meta">⏱ 약 ${r.time}분 · ${r.difficulty||'가정식 레시피'}</div></div><div class="detail-body"><a class="photo-credit" id="photoCredit" target="_blank" rel="noopener"></a><div class="portion"><b>인분 조절</b><button id="minus" ${r.baseServings===null?'disabled':''}>−</button><strong>${recipePortion(r,servings)}</strong><button id="plus" ${r.baseServings===null?'disabled':''}>+</button></div><h3>준비 재료</h3>${r.ingredients.map(x=>`<div class="ingredient"><span>${x.name}${x.optional?' (선택)':''}</span><b>${recipeQuantity(r,x,servings)}</b></div>`).join('')}<details id="allergenDetails"><summary>재료·알레르기 정보</summary><div id="allergenDetailsList"></div></details><details id="recipeNutrition"><summary>영양정보</summary>
+function detail(){let r=selected;$('detail').innerHTML=`<div class="detail-photo" data-photo="${r.id}"><span class="food-placeholder">${r.name}</span>${REVIEWED_PHOTOS[r.id]?'':''}</div><div class="detail-head"><span class="tag">${r.country} · ${primaryCategoryById.get(r.id)}${r.chef?' · '+r.chef:''}</span><h2>${r.name}</h2><div class="detail-meta">⏱ 약 ${r.time}분 · ${r.difficulty||'가정식 레시피'}</div></div><div class="detail-body"><a class="photo-credit" id="photoCredit" target="_blank" rel="noopener"></a><div class="portion"><b>인분 조절</b><button id="minus" ${r.baseServings===null?'disabled':''}>−</button><strong>${recipePortion(r,servings)}</strong><button id="plus" ${r.baseServings===null?'disabled':''}>+</button></div><h3>준비 재료</h3>${r.ingredients.map(x=>`<div class="ingredient"><span>${x.name}${x.optional?' (선택)':''}</span><b>${recipeQuantity(r,x,servings)}</b></div>`).join('')}<details id="allergenDetails"><summary>재료·알레르기 정보</summary><div id="allergenDetailsList"></div></details><details id="recipeNutrition"><summary>영양정보</summary>
 <label for="recipeNutritionScope">영양정보 기준</label>
 <select id="recipeNutritionScope" ${r.baseServings===null?'disabled':''}><option value="serving">1인분</option><option value="total">전체 조리량</option></select>
 <p>추정치이며 제품과 조리법에 따라 달라집니다. 부분 계산은 확인된 재료만 합산합니다.</p>
@@ -138,17 +140,21 @@ function warmHomeInit(){
  const month=new Date().getMonth()+1;
  const winter=month>=11||month<=2;
  $('seasonTitle').textContent=winter?'따뜻한 겨울 집밥':'계절별 추천 요리';
- cards('seasonGrid',(winter?R.filter(r=>r.type==='국·찌개' && REVIEWED_PHOTOS[r.id]):R.filter(r=>r.type==='반찬' && REVIEWED_PHOTOS[r.id])).slice(0,4));
- const group=['국·찌개','면','밥','고기','반찬','간식'];
+ cards('seasonGrid',(winter?R.filter(r=>['국·탕','찌개·전골'].includes(primaryCategoryById.get(r.id)) && REVIEWED_PHOTOS[r.id]):R.filter(r=>r.type==='반찬' && REVIEWED_PHOTOS[r.id])).slice(0,4));
+ const group=Object.keys(primaryCategoryGroups);
  $('categoryGallery').innerHTML=group.map(t=>`<button type="button" data-category-type="${t}">${t}</button>`).join('');
  $('categoryGallery').addEventListener('click',event=>{
   const target=event.target.closest('[data-category-type]');
   if(!target)return;
   type=target.dataset.categoryType;
-  country=chef='전체';favsOnly=false;updateNav();draw();
+  draw();
   $('recipeResults').scrollIntoView({block:'start'});
  });
+ $('ingredientFilter').oninput=draw;
+ $('timeFilter').oninput=draw;
  $('resetSearch').onclick=()=>{
+  $('ingredientFilter').value='';
+  $('timeFilter').value='';
   $('search').value='';
   $('sort').value='default';
   $('allBtn').click();
