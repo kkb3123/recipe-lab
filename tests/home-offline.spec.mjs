@@ -69,7 +69,7 @@ test('keeps the old offline release after a failed update and activates the next
   const {readFile} = await import('node:fs/promises');
   const mime = {html:'text/html',css:'text/css',js:'text/javascript',png:'image/png',
     webmanifest:'application/manifest+json',webp:'image/webp'};
-  let release = '1.8.0-dev.2';
+  let release = '1.8.0-dev.3';
   let rejectAsset = false;
   const server = createServer(async (request,response) => {
     const path = new URL(request.url,'http://localhost').pathname.slice(1) || 'index.html';
@@ -77,7 +77,7 @@ test('keeps the old offline release after a failed update and activates the next
       if (rejectAsset && path === 'home.css') throw Error('missing update asset');
       const extension = path.split('.').at(-1);
       let body = await readFile(new URL('../public/'+path,import.meta.url));
-      if (['recipe-worker.js','index.html'].includes(path)) body = body.toString().replaceAll('1.8.0-dev.2',release);
+      if (['recipe-worker.js','index.html'].includes(path)) body = body.toString().replaceAll('1.8.0-dev.3',release);
       response.writeHead(200,{'Content-Type':mime[extension] || 'application/octet-stream','Cache-Control':'max-age=0'});
       response.end(body);
     } catch { response.writeHead(503).end(); }
@@ -111,12 +111,12 @@ test('keeps the old offline release after a failed update and activates the next
     expect(await updateAndWait()).toBe('redundant');
     await context.setOffline(true);
     await page.reload();
-    await expect(version(page)).toHaveAttribute('content','1.8.0-dev.2');
+    await expect(version(page)).toHaveAttribute('content','1.8.0-dev.3');
     await context.setOffline(false);
     rejectAsset = false;
     release = 'test-next';
     expect(await updateAndWait()).toBe('installed');
-    await expect(version(page)).toHaveAttribute('content','1.8.0-dev.2');
+    await expect(version(page)).toHaveAttribute('content','1.8.0-dev.3');
     await page.goto('about:blank');
     await page.goto(base);
     await expect(version(page)).toHaveAttribute('content','test-next');
@@ -146,6 +146,6 @@ test('combines representative category, cuisine, ingredient and time without cha
   await page.locator('#resetSearch').click();
   await expect(page.locator('#ingredientFilter')).toHaveValue('');
   await expect(page.locator('#timeFilter')).toHaveValue('');
-  await expect(page.locator('#recipes article')).toHaveCount(85);
+  await expect(page.locator('#recipes article')).toHaveCount(88);
   expect(await page.evaluate(()=>localStorage.getItem('recipeLabFavorites'))).toBe('[75]');
 });

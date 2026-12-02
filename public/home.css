@@ -77,3 +77,10 @@ main #categoryGallery button { background: #fff; color: var(--home-ink); border-
 main #types button.active { background: var(--home-apricot); color: var(--home-ink); border-color: #a3623d; }
 
 header .navlinks button.active { background: var(--home-accent) !important; color: var(--home-ink) !important; }
+#categoryGallery { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 6px; min-block-size: 94px; }
+#categoryGallery button { min-width: 0; white-space: normal; padding-inline: 4px; }
+#moreRecipes { display: block; margin: 14px auto; min-height: 44px; }
+#moreRecipes[hidden] { display: none; }
+@media (max-width: 700px) {
+  #categoryGallery { grid-template-columns: repeat(3,minmax(0,1fr)); min-block-size: 194px; }
+}

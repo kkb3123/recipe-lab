@@ -69,11 +69,44 @@ function matchesRecipeQuery(recipe,query,compact){
  }
  return indexed.text.includes(query)||Boolean(compact&&indexed.compact.includes(compact));
 }
-function draw(){chips('categories',cats,country,v=>{country=v;favsOnly=false;updateNav();draw()});chips('chefs',chefs,chef,v=>{chef=v;favsOnly=false;updateNav();draw()});chips('types',types,type,v=>{type=v;draw()});const q=$('search').value.trim().toLowerCase(), compact=searchKey(q);
+function draw(keepExpanded=false){chips('categories',cats,country,v=>{country=v;favsOnly=false;updateNav();draw()});chips('chefs',chefs,chef,v=>{chef=v;favsOnly=false;updateNav();draw()});chips('types',types,type,v=>{type=v;draw()});const q=$('search').value.trim().toLowerCase(), compact=searchKey(q);
  const ingredient=searchKey($('ingredientFilter').value.trim());
  const maxMinutes=$('timeFilter').valueAsNumber;
  positionRecipeResults(Boolean(q||ingredient||Number.isFinite(maxMinutes))||($('searchOptions').open && (Boolean(window.nutritionFilterActive?.())||Boolean(window.recipeExclusionsActive?.()))));
- let list=R.filter(r=>(window.recipeMeetsNutrition?.(r)??true)&&(window.recipeMeetsExclusions?.(r)??true)&&(country==='전체'||r.country===country)&&(type==='전체'||primaryCategoryById.get(r.id)===type)&&(chef==='전체'||r.chef===chef)&&(!favsOnly||favorites.includes(r.id))&&(!q||matchesRecipeQuery(r,q,compact))&&(!ingredient||r.ingredients.some(item=>searchKey(item.name).includes(ingredient)))&&(!Number.isFinite(maxMinutes)||(Number.isFinite(r.time)&&r.time<=maxMinutes)));if($('sort').value==='quick')list.sort((a,b)=>a.time-b.time);if($('sort').value==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ko'));$('listTitle').textContent=(q||ingredient||Number.isFinite(maxMinutes))||window.nutritionFilterActive?.()||window.recipeExclusionsActive?.()?'검색 결과':favsOnly?'내 즐겨찾기':chef!=='전체'?chef+' 레시피':type!=='전체'?type:country==='전체'?'모든 레시피':country+' 레시피';$('count').textContent=list.length+'개의 레시피';$('recipes').innerHTML=list.map(r=>`<article class="recipe" data-id="${r.id}"><div class="visual" data-photo="${r.id}"><span class="food-placeholder">${r.name}</span>${REVIEWED_PHOTOS[r.id]?'':''}<button class="heart ${favorites.includes(r.id)?'saved':''}" data-fav="${r.id}" aria-label="즐겨찾기">${favorites.includes(r.id)?'♥':'♡'}</button></div><div class="recipe-info" tabindex="0" role="button"><span class="tag">${r.country} · ${primaryCategoryById.get(r.id)}${r.chef?' · '+r.chef:''}</span><h3>${r.name}</h3>${r.recreation?'<small>가정용 재현</small>':''}${window.exclusionReviewNeeded?.(r)?'<small>제외 재료 확인 필요</small>':''}<p>⏱ ${r.time}분 · ${r.difficulty||'쉬운 가정식'}</p>${REVIEWED_PHOTOS[r.id]?.rights==='ai-generated'?'<small>AI 생성 참고 이미지</small>':''}</div></article>`).join('');$('empty').classList.toggle('hidden',list.length>0);loadPhotos(list);$('recipes').querySelectorAll('.recipe').forEach(el=>{el.onclick=e=>{if(e.target.closest('[data-fav]')){toggleFav(+el.dataset.id);return}openRecipe(+el.dataset.id)};el.querySelector('.recipe-info').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRecipe(+el.dataset.id)}}})}function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();draw();syncHomeFavorites();if(selected?.id===id)detail()}function fmt(n){return Number(n.toFixed(2)).toLocaleString('ko-KR')}function recipeAmount(recipe,ingredient,portion){
+ let list=R.filter(r=>(window.recipeMeetsNutrition?.(r)??true)&&(window.recipeMeetsExclusions?.(r)??true)&&(country==='전체'||r.country===country)&&(type==='전체'||primaryCategoryById.get(r.id)===type)&&(chef==='전체'||r.chef===chef)&&(!favsOnly||favorites.includes(r.id))&&(!q||matchesRecipeQuery(r,q,compact))&&(!ingredient||r.ingredients.some(item=>searchKey(item.name).includes(ingredient)))&&(!Number.isFinite(maxMinutes)||(Number.isFinite(r.time)&&r.time<=maxMinutes)));if($('sort').value==='quick')list.sort((a,b)=>a.time-b.time);if($('sort').value==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ko'));$('listTitle').textContent=(q||ingredient||Number.isFinite(maxMinutes))||window.nutritionFilterActive?.()||window.recipeExclusionsActive?.()?'검색 결과':favsOnly?'내 즐겨찾기':chef!=='전체'?chef+' 레시피':type!=='전체'?type:country==='전체'?'모든 레시피':country+' 레시피';$('count').textContent=list.length+'개의 레시피';
+ $('empty').classList.toggle('hidden',list.length>0);
+ if (keepExpanded!==true) visibleLimit=pageSize;
+ matchedRecipes=list;
+ renderRecipes();
+}
+const pageSize=96;
+let visibleLimit=pageSize;
+let matchedRecipes=[];
+const recipeGrid=$('recipes');
+const moreRecipes=$('moreRecipes');
+function renderRecipes(append=false){
+ const shown=matchedRecipes.slice(0,visibleLimit);
+ const offset=append?recipeGrid.childElementCount:0;
+ if(!append) recipeGrid.replaceChildren();
+ recipeGrid.insertAdjacentHTML('beforeend',shown.slice(offset).map(r=>`<article class="recipe" data-id="${r.id}"><div class="visual" data-photo="${r.id}"><span class="food-placeholder">${r.name}</span>${REVIEWED_PHOTOS[r.id]?'':''}<button class="heart ${favorites.includes(r.id)?'saved':''}" data-fav="${r.id}" aria-label="즐겨찾기">${favorites.includes(r.id)?'♥':'♡'}</button></div><div class="recipe-info" tabindex="0" role="button"><span class="tag">${r.country} · ${primaryCategoryById.get(r.id)}${r.chef?' · '+r.chef:''}</span><h3>${r.name}</h3>${r.recreation?'<small>가정용 재현</small>':''}${window.exclusionReviewNeeded?.(r)?'<small>제외 재료 확인 필요</small>':''}<p>⏱ ${r.time}분 · ${r.difficulty||'쉬운 가정식'}</p>${REVIEWED_PHOTOS[r.id]?.rights==='ai-generated'?'<small>AI 생성 참고 이미지</small>':''}</div></article>`).join(''));
+ moreRecipes.hidden=shown.length>=matchedRecipes.length;
+ loadPhotos(shown);
+ if(append)recipeGrid.children[offset]?.querySelector('.recipe-info').focus({preventScroll:true});
+}
+moreRecipes.onclick=()=>{visibleLimit+=pageSize;renderRecipes(true);};
+recipeGrid.addEventListener('click',event=>{
+ const card=event.target.closest('.recipe');
+ if(!card)return;
+ if(event.target.closest('[data-fav]'))toggleFav(+card.dataset.id);
+ else openRecipe(+card.dataset.id,card.querySelector('.recipe-info'));
+});
+recipeGrid.addEventListener('keydown',event=>{
+ const info=event.target.closest('.recipe-info');
+ if(!info||!['Enter',' '].includes(event.key))return;
+ event.preventDefault();
+ openRecipe(+info.closest('.recipe').dataset.id,info);
+});
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();draw(true);syncHomeFavorites();if(selected?.id===id)detail()}function fmt(n){return Number(n.toFixed(2)).toLocaleString('ko-KR')}function recipeAmount(recipe,ingredient,portion){
  return ingredient.amount===null?null:recipe.baseServings===null?ingredient.amount:ingredient.amount*portion/(recipe.baseServings||1);
 }
 function recipeQuantity(recipe,ingredient,portion){
@@ -87,7 +120,50 @@ function detail(){let r=selected;$('detail').innerHTML=`<div class="detail-photo
 <label for="recipeNutritionScope">영양정보 기준</label>
 <select id="recipeNutritionScope" ${r.baseServings===null?'disabled':''}><option value="serving">1인분</option><option value="total">전체 조리량</option></select>
 <p>추정치이며 제품과 조리법에 따라 달라집니다. 부분 계산은 확인된 재료만 합산합니다.</p>
-<div id="recipeNutritionValues"></div></details><details id="recipeStockComparison"><summary>필요·보유·부족 수량</summary><div id="recipeStockList"></div></details><h3>재료 손질 · 사전 준비</h3><ol class="steps">${prepFor(r).map(s=>`<li>${s}</li>`).join('')}</ol><h3>차근차근 조리하기</h3><ol class="steps cook-steps">${stepsFor(r).map(s=>`<li><label class="step-check"><input type="checkbox"><span>${s}</span></label></li>`).join('')}</ol><h3>연구소 팁</h3><div class="note">💡 ${r.tip}</div><p class="source">※ ${r.baseServings===null?'방송 원문에 기준 인분이 없어 원본 계량을 사용합니다.':'재료는 '+(r.baseServings||1)+'인분 기준이며 인분 변경 시 비례 계산됩니다.'} 조리 시간은 화력과 양에 따라 달라집니다. ${r.chef?'공개된 원본을 참고해 연구소가 새로 정리한 조리 안내이며 셰프의 공식 인증을 받은 콘텐츠는 아닙니다.':'연구소 자체 작성 기본 레시피입니다.'}</p>${r.sourceNote?'<p class="source">검수 메모: '+r.sourceNote+'</p>':''}${r.sourceUrl?'<p><a class="source-link" href="'+r.sourceUrl+'" target="_blank" rel="noopener noreferrer">▶ '+(r.recreation?'참고 영상':'원본 확인')+' · '+r.sourceTitle+'</a></p>':''}<div class="actions"><button class="primary" type="button" id="startCooking">요리 시작</button><button type="button" id="openRecipeJournal">개인 요리 기록</button><button type="button" id="openCookingIssue">오류 보고서</button><button class="primary" id="detailFav">${favorites.includes(r.id)?'♥ 즐겨찾기 해제':'♡ 즐겨찾기 저장'}</button><button class="secondary" id="copy">재료 목록 복사</button><button class="secondary" id="print">인쇄하기</button></div></div>`;fetchPhoto(r);document.querySelectorAll('.step-check input').forEach(x=>x.addEventListener('change',()=>x.closest('li').classList.toggle('done',x.checked)));$('minus').onclick=()=>{servings=Math.max(1,servings-1);detail()};$('plus').onclick=()=>{servings=Math.min(12,servings+1);detail()};$('detailFav').onclick=()=>toggleFav(r.id);$('copy').onclick=async()=>{let t=`${r.name} (${recipePortion(r,servings)})\n`+r.ingredients.map(x=>`${x.name}: ${recipeQuantity(r,x,servings)}`).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='복사 완료!'}catch{window.prompt('재료 목록을 복사하세요',t)}};$('print').onclick=()=>window.print()}function openRecipe(id){selected=R.find(r=>r.id===id);servings=2;detail();$('modal').classList.add('open');document.body.style.overflow='hidden'}function close(){ $('modal').classList.remove('open');document.body.style.overflow='';selected=null}function updateNav(){$('allBtn').classList.toggle('active',!favsOnly);$('favBtn').classList.toggle('active',favsOnly)}$('allBtn').onclick=()=>{favsOnly=false;country='전체';type='전체';chef='전체';updateNav();draw()};$('favBtn').onclick=()=>{favsOnly=true;country='전체';type='전체';chef='전체';updateNav();draw()};$('search').oninput=draw;
+<div id="recipeNutritionValues"></div></details><details id="recipeStockComparison"><summary>필요·보유·부족 수량</summary><div id="recipeStockList"></div></details><h3>재료 손질 · 사전 준비</h3><ol class="steps">${prepFor(r).map(s=>`<li>${s}</li>`).join('')}</ol><h3>차근차근 조리하기</h3><ol class="steps cook-steps">${stepsFor(r).map(s=>`<li><label class="step-check"><input type="checkbox"><span>${s}</span></label></li>`).join('')}</ol><h3>연구소 팁</h3><div class="note">💡 ${r.tip}</div><p class="source">※ ${r.baseServings===null?'방송 원문에 기준 인분이 없어 원본 계량을 사용합니다.':'재료는 '+(r.baseServings||1)+'인분 기준이며 인분 변경 시 비례 계산됩니다.'} 조리 시간은 화력과 양에 따라 달라집니다. ${r.chef?'공개된 원본을 참고해 연구소가 새로 정리한 조리 안내이며 셰프의 공식 인증을 받은 콘텐츠는 아닙니다.':'연구소 자체 작성 기본 레시피입니다.'}</p>${r.sourceNote?'<p class="source">검수 메모: '+r.sourceNote+'</p>':''}${r.sourceUrl?'<p><a class="source-link" href="'+r.sourceUrl+'" target="_blank" rel="noopener noreferrer">▶ '+(r.recreation?'참고 영상':'원본 확인')+' · '+r.sourceTitle+'</a></p>':''}<div class="actions"><button class="primary" type="button" id="startCooking">요리 시작</button><button type="button" id="openRecipeJournal">개인 요리 기록</button><button type="button" id="openCookingIssue">오류 보고서</button><button class="primary" id="detailFav">${favorites.includes(r.id)?'♥ 즐겨찾기 해제':'♡ 즐겨찾기 저장'}</button><button class="secondary" id="copy">재료 목록 복사</button><button class="secondary" id="print">인쇄하기</button></div></div>`;fetchPhoto(r);document.querySelectorAll('.step-check input').forEach(x=>x.addEventListener('change',()=>x.closest('li').classList.toggle('done',x.checked)));$('minus').onclick=()=>{servings=Math.max(1,servings-1);detail()};$('plus').onclick=()=>{servings=Math.min(12,servings+1);detail()};$('detailFav').onclick=()=>toggleFav(r.id);$('copy').onclick=async()=>{let t=`${r.name} (${recipePortion(r,servings)})\n`+r.ingredients.map(x=>`${x.name}: ${recipeQuantity(r,x,servings)}`).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='복사 완료!'}catch{window.prompt('재료 목록을 복사하세요',t)}};$('print').onclick=()=>window.print()}let detailReturn;
+function openRecipe(id,trigger=document.activeElement,{fromHistory=false}={}){
+ const recipe=R.find(r=>r.id===id);
+ if(!recipe)return;
+ if(!selected)detailReturn={x:window.scrollX,y:window.scrollY,trigger};
+ if(!fromHistory){
+   const state={...history.state,recipeLabDetail:id};
+   if(selected)history.replaceState(state,'');
+   else history.pushState(state,'');
+ }
+ selected=recipe;
+ servings=2;
+ detail();
+ $('modal').classList.add('open');
+ document.body.style.overflow='hidden';
+ $('close').focus({preventScroll:true});
+}
+function hideRecipe(){
+ if(!selected)return;
+ $('modal').classList.remove('open');
+ document.body.style.overflow='';
+ selected=null;
+ const returnPoint=detailReturn;
+ detailReturn=null;
+ if(returnPoint){
+   returnPoint.trigger?.focus({preventScroll:true});
+   window.scrollTo({left:returnPoint.x,top:returnPoint.y,behavior:'instant'});
+ }
+}
+function close(){
+ if(!selected)return;
+ hideRecipe();
+ if(history.state?.recipeLabDetail)history.back();
+}
+window.addEventListener('popstate',event=>{
+ const id=event.state?.recipeLabDetail;
+ if(id)openRecipe(id,document.activeElement,{fromHistory:true});
+ else hideRecipe();
+});
+if(history.state?.recipeLabDetail){
+ const {recipeLabDetail,...state}=history.state;
+ history.replaceState(state,'');
+}
+function updateNav(){$('allBtn').classList.toggle('active',!favsOnly);$('favBtn').classList.toggle('active',favsOnly)}$('allBtn').onclick=()=>{favsOnly=false;country='전체';type='전체';chef='전체';updateNav();draw()};$('favBtn').onclick=()=>{favsOnly=true;country='전체';type='전체';chef='전체';updateNav();draw()};$('search').oninput=draw;
 $('search').form.onsubmit=event=>{
  event.preventDefault();
  draw();
@@ -120,7 +196,7 @@ function warmHomeInit(){
    image.addEventListener('error',fallback,{once:true});
    if(image.complete && !image.naturalWidth)fallback();
   }
-  $(root).querySelectorAll('[data-pop]').forEach(button=>{button.onclick=()=>openRecipe(+button.dataset.pop);button.disabled=false;});
+  $(root).querySelectorAll('[data-pop]').forEach(button=>{button.onclick=()=>openRecipe(+button.dataset.pop,button);button.disabled=false;});
   $(root).querySelectorAll('[data-home-fav]').forEach(button=>{button.onclick=()=>toggleFav(+button.dataset.homeFav);button.disabled=false;});
   syncHomeFavorites();
   const photos=new Map(recipes.map(recipe=>[String(recipe.id),recipe]));

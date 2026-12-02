@@ -35,3 +35,7 @@ test('keeps the release ledger in sync with documented official-source eligibili
       [String(ids.length),String(verified),'30',String(Math.max(0,30-verified)),progress+'%'],category);
   }
 });
+
+test('keeps the synthetic load-test catalog out of the public bundle',()=>{
+  assert.ok(R.every(recipe=>recipe.id<10000 && !recipe.name.startsWith('규모검사용')));
+});
