@@ -95,3 +95,28 @@ test('reports the right source and cooking stage and fits 360, 390 and 412 pixel
     expect(await report.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
   }
 });
+
+test('rejects both pre-correction sessions and starts the corrected recipe at step one',async({page})=>{
+  const {readFile}=await import('node:fs/promises');
+  const {createCookingSession}=await import('../public/cooking-session-model.js');
+  const old=JSON.parse(await readFile(new URL('./fixtures/pre-correction-recipes.json',import.meta.url),'utf8'));
+  const saved=Object.fromEntries(old.map(recipe=>[recipe.id,{
+    ...createCookingSession(recipe,2,'legacy-'+recipe.id),step:1,completedSteps:[0],
+  }]));
+  await page.addInitScript(records=>localStorage.setItem('recipeLabCookingSessionsV1',JSON.stringify(records)),saved);
+  await page.goto('/');
+  await page.locator('.home-menu').click();
+  await page.getByRole('button',{name:'요리 세션 기록'}).click();
+  const history=page.locator('#cookingHistory');
+  await expect(history.getByText(/레시피 변경 또는 기록/)).toHaveCount(2);
+  await expect(history.getByRole('button',{name:/이어하기/})).toHaveCount(0);
+  await page.locator('#closeCookingHistory').click();
+  for(const recipe of old){
+    await selectRecipe(page,recipe.id,recipe.name);
+    await page.locator('#startCooking').click();
+    await expect(page.locator('#cookingProgress')).toHaveText(/^1 \/ \d+단계$/);
+    await page.locator('#cookingExit').click();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#modal')).not.toHaveClass(/open/);
+  }
+});

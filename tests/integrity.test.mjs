@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 
 const read = path => readFileSync(new URL(path, import.meta.url));
 const hash = data => createHash('sha256').update(data).digest('hex');
@@ -11,6 +12,8 @@ const catalog = read('../public/recipe-catalog.js').toString();
 const recipes = JSON.parse(catalog.match(/^const R=(.*);$/m)[1]);
 const photos = JSON.parse(catalog.match(/^const REVIEWED_PHOTOS = Object.freeze\((.*)\);$/m)[1]);
 const baseline = JSON.parse(read('./baseline.json'));
+const beforeCorrections = new Map(JSON.parse(read('./fixtures/pre-correction-recipes.json')).map(recipe=>[recipe.id,recipe]));
+const verifiedIds = runInNewContext(catalog+';verifiedReleaseRecipeIds');
 // Ignore spacing, punctuation, and presentation variants in titles.
 const normalized = name => name.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
@@ -19,7 +22,14 @@ test('preserves all baseline recipes', () => {
   const byId = new Map(recipes.map(recipe => [recipe.id, recipe]));
   for (const entry of baseline) {
     assert.ok(byId.has(entry.id), entry.name);
-    assert.equal(recordHash(byId.get(entry.id)), entry.recipeHash, entry.name);
+    const current=byId.get(entry.id);
+    const original=beforeCorrections.get(entry.id);
+    assert.equal(recordHash(original ?? current), entry.recipeHash, entry.name);
+    if (original) {
+      assert.equal(current.name,original.name);
+      assert.equal(current.chef,original.chef);
+      assertNewRecipe(current,photos[current.id]);
+    }
   }
 });
 
@@ -97,6 +107,7 @@ function assertNewRecipe(recipe, photo) {
   assert.ok(recipe.steps?.length && recipe.steps.every(step => typeof step === 'string' && step.trim()), 'Missing cooking steps');
   assert.ok(recipe.ingredients?.length && recipe.ingredients.every(item =>
     item.name?.trim() && (item.amount === null ? item.unit === "원문" && item.quantityText?.trim() : Number.isFinite(item.amount) && item.amount > 0) && item.unit?.trim()), 'Missing ingredient quantity');
+  assert.ok(recipe.sourceUrl?.trim(), 'Missing official source URL');
   const source = new URL(recipe.sourceUrl);
   assert.equal(source.protocol, 'https:');
   assert.ok(!source.username && !source.password);
@@ -125,4 +136,45 @@ test('checks required ingredients, original source URLs and photo credits for ne
   assert.throws(() => assertNewRecipe({ ...sample, sourceUrl: 'https://www.youtube.com/' }, photo), /specific YouTube/);
   assert.throws(() => assertNewRecipe({ ...sample, sourceUrl: 'http://vod.kbs.co.kr/' }, photo), /https/);
   assert.throws(() => assertNewRecipe(sample, null), /photo permission/);
+});
+
+test('checks official-release sources and flags ambiguous step references and duplicate candidates',t=>{
+  const byId=new Map(recipes.map(recipe=>[recipe.id,recipe]));
+  for(const id of verifiedIds){
+    const recipe=byId.get(id);
+    assert.ok(recipe?.sourceUrl&&recipe.sourceTitle,`Missing official source for ${id}`);
+    assert.ok(photos[id]?.thumbnail,`Missing registered photo for ${id}`);
+    assert.ok(read('../public/'+photos[id].thumbnail).length>0,`Missing photo file for ${id}`);
+  }
+  const amounts=runInNewContext(read('../public/verified-step-amounts.js').toString()+';VERIFIED_STEP_AMOUNTS');
+  for(const [id,steps] of Object.entries(amounts)){
+    const recipe=byId.get(Number(id));
+    assert.ok(recipe,`Split amounts reference missing recipe ${id}`);
+    const totals=new Map();
+    for(const [index,entries] of Object.entries(steps)){
+      assert.ok(Number.isInteger(Number(index))&&Number(index)>=0&&Number(index)<recipe.steps.length,`Invalid step ${id}/${index}`);
+      for(const [name,amount,unit] of entries){
+        const ingredient=recipe.ingredients.find(item=>normalized(item.name)===normalized(name));
+        if(!ingredient){
+          t.diagnostic(`검수 경고 [${id}] 단계 ${Number(index)+1} 재료 ‘${name}’의 재료표 명칭 확인`);
+          continue;
+        }
+        if(amount===null||ingredient.amount===null)continue;
+        if(unit!==ingredient.unit){
+          t.diagnostic(`검수 경고 [${id}] ‘${name}’ 분할량 단위와 총량 비교 필요`);
+          continue;
+        }
+        totals.set(ingredient,(totals.get(ingredient)??0)+amount);
+      }
+    }
+    for(const [ingredient,total] of totals)if(total>ingredient.amount+1e-8){
+      t.diagnostic(`검수 경고 [${id}] ‘${ingredient.name}’ 분할량 합계 ${total} ${ingredient.unit}, 재료표 ${ingredient.amount} ${ingredient.unit}`);
+    }
+  }
+  const signatures=new Map();
+  for(const recipe of recipes){
+    const key=normalized(recipe.name.replace(/^(?:류수영|백종원|어남선생|평생|초간단)\s*/u,''));
+    if(signatures.has(key))t.diagnostic(`검수 경고 중복 후보 [${signatures.get(key)}]·[${recipe.id}] ‘${recipe.name}’`);
+    signatures.set(key,recipe.id);
+  }
 });

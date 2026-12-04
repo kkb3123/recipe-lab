@@ -19,7 +19,7 @@ test('lists all recipes, searches, and filters by cuisine and chef', async ({ pa
   await page.keyboard.press('Escape');
   await expect(page.locator('#modal')).not.toHaveClass(/open/);
   const cards = page.locator('#recipes .recipe');
-  await expect(cards).toHaveCount(90);
+  await expect(cards).toHaveCount(91);
   await page.locator('#search').fill('갈배제육볶음');
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toContainText('갈배제육볶음');
@@ -31,12 +31,12 @@ test('lists all recipes, searches, and filters by cuisine and chef', async ({ pa
   await page.locator('#searchOptions > summary').click();
   await page.locator('#categories').getByRole('button', { name: '한식', exact: true }).click();
   await expect(cards.first()).toBeVisible();
-  expect(await cards.count()).toBeLessThan(90);
+  expect(await cards.count()).toBeLessThan(91);
   await page.locator('#categories').getByRole('button', { name: '전체', exact: true }).click();
   await page.locator('#chefs').getByRole('button', { name: '류수영', exact: true }).click();
-  await expect(cards).toHaveCount(45);
+  await expect(cards).toHaveCount(46);
   await page.locator('#sort').selectOption('quick');
-  await expect(cards).toHaveCount(45);
+  await expect(cards).toHaveCount(46);
   const credits = page.getByRole('link', { name: '사진 출처 및 라이선스' });
   await credits.click();
   await expect(page.getByRole('heading', { name: '사진 출처 및 라이선스' })).toBeVisible();
