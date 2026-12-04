@@ -1,4 +1,4 @@
-const VERSION = '1.8.0-dev.4';
+const VERSION = '1.8.0-dev.5';
 const PREFIX = 'recipe-lab-offline-';
 const CACHE = PREFIX + VERSION;
 const scope = new URL(self.registration.scope);
