@@ -47,10 +47,13 @@ test('publishes only attributed photo thumbnails and includes every referenced l
   const credits = read('../public/photo-credits.html').toString();
   const publicEntries = readdirSync(new URL('../public/', import.meta.url), { recursive: true });
   const images = publicEntries.filter(path => /\.(?:avif|bmp|gif|jpe?g|webp)$/i.test(path));
-  const firstCard = 'assets/recipe-3-card.webp';
-  assert.deepEqual(images.sort(), [...Object.values(photos).map(photo => photo.thumbnail), firstCard].sort());
-  assert.ok(html.includes(firstCard) && photos[3].license);
-  assert.ok(read('../public/' + firstCard).length < 40_000);
+  const featuredCards = [1,3].map(id=>[id,`assets/recipe-${id}-card.webp`]);
+  assert.deepEqual(images.sort(), [...Object.values(photos).map(photo => photo.thumbnail),
+    ...featuredCards.map(([,path])=>path)].sort());
+  for(const [id,path] of featuredCards){
+    assert.ok(html.includes(path) && photos[id].license);
+    assert.ok(read('../public/'+path).length<40_000);
+  }
   assert.doesNotMatch(html, /photos\//);
   assert.match(html, /href="photo-credits\.html"/);
   for (const [id, photo] of Object.entries(photos)) {

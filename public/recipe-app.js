@@ -190,7 +190,7 @@ function warmHomeInit(){
    return `<article class="home-card"><button class="home-recipe" data-pop="${r.id}" type="button"><span class="home-photo" data-photo="${r.id}"><span class="food-placeholder">${r.name}</span></span><strong>${r.name}</strong><small>${[r.chef,r.time ? r.time+'분' : ''].filter(Boolean).join(' · ')}</small>${photo?.rights==='ai-generated'?'<small>AI 참고 이미지</small>':''}</button><button class="home-heart" data-home-fav="${r.id}" type="button" aria-label="${r.name} 즐겨찾기"></button></article>`;
   }).join(''));
   if(priority)for(const image of $(root).querySelectorAll('.home-photo img')){
-   const frame=image.parentElement;
+   const frame=image.closest('.home-photo');
    const fallback=()=>{image.remove();frame.classList.remove('has-photo');};
    image.addEventListener('error',fallback,{once:true});
    if(image.complete && !image.naturalWidth)fallback();

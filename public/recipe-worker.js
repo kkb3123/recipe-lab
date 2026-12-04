@@ -8,7 +8,7 @@ const core = [
   'home.js','cooking-mode.js','cooking-session-model.js','data-backup.js','fridge-model.js','fridge.js',
   'meal-plan-model.js','meal-plan.js','nutrition-data.js','nutrition-model.js','nutrition.js',
   'pantry-quantity-model.js','pantry-quantity.js','personal-data.js','personal.js','verified-step-amounts.js',
-  'assets/recipe-3-card.webp','icons/icon-64.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png',
+  'assets/recipe-1-card.webp','assets/recipe-3-card.webp','icons/icon-64.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png',
 ];
 const url = path => new URL(path,scope).href;
 
