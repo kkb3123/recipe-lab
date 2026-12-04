@@ -69,7 +69,8 @@ function matchesRecipeQuery(recipe,query,compact){
  }
  return indexed.text.includes(query)||Boolean(compact&&indexed.compact.includes(compact));
 }
-function draw(keepExpanded=false){chips('categories',cats,country,v=>{country=v;favsOnly=false;updateNav();draw()});chips('chefs',chefs,chef,v=>{chef=v;favsOnly=false;updateNav();draw()});chips('types',types,type,v=>{type=v;draw()});const q=$('search').value.trim().toLowerCase(), compact=searchKey(q);
+let initialResultsPending=true;
+function draw(keepExpanded=false){initialResultsPending=false;chips('categories',cats,country,v=>{country=v;favsOnly=false;updateNav();draw()});chips('chefs',chefs,chef,v=>{chef=v;favsOnly=false;updateNav();draw()});chips('types',types,type,v=>{type=v;draw()});const q=$('search').value.trim().toLowerCase(), compact=searchKey(q);
  const ingredient=$('ingredientFilter').value.trim();
  const maxMinutes=$('timeFilter').valueAsNumber;
  positionRecipeResults(Boolean(q||ingredient||Number.isFinite(maxMinutes))||($('searchOptions').open && (Boolean(window.nutritionFilterActive?.())||Boolean(window.recipeExclusionsActive?.()))));
@@ -169,7 +170,11 @@ $('search').form.onsubmit=event=>{
  draw();
  if($('search').value.trim()) $('search').form.scrollIntoView({block:'start'});
 };
-$('sort').onchange=draw;$('close').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});draw();
+$('sort').onchange=draw;$('close').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+// Paint the featured home cards before building the off-screen recipe list.
+const initialResults=()=>{if(initialResultsPending)draw();};
+if('requestIdleCallback' in window)requestIdleCallback(initialResults,{timeout:180});
+else requestAnimationFrame(()=>setTimeout(initialResults,0));
 function positionRecipeResults(searching){
  const discovery=$('recipeDiscovery'), results=$('recipeResults');
  if(searching && discovery.previousElementSibling!==results) discovery.before(results);
