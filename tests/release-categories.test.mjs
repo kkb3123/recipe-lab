@@ -39,3 +39,7 @@ test('keeps the release ledger in sync with documented official-source eligibili
 test('keeps the synthetic load-test catalog out of the public bundle',()=>{
   assert.ok(R.every(recipe=>recipe.id<10000 && !recipe.name.startsWith('규모검사용')));
 });
+
+test('keeps legacy adaptations with source differences out of official release totals', ()=>{
+  for(const id of [41,42,43,44,45]) assert.equal(verifiedReleaseRecipeIds.has(id),false);
+});

@@ -70,10 +70,10 @@ function matchesRecipeQuery(recipe,query,compact){
  return indexed.text.includes(query)||Boolean(compact&&indexed.compact.includes(compact));
 }
 function draw(keepExpanded=false){chips('categories',cats,country,v=>{country=v;favsOnly=false;updateNav();draw()});chips('chefs',chefs,chef,v=>{chef=v;favsOnly=false;updateNav();draw()});chips('types',types,type,v=>{type=v;draw()});const q=$('search').value.trim().toLowerCase(), compact=searchKey(q);
- const ingredient=searchKey($('ingredientFilter').value.trim());
+ const ingredient=$('ingredientFilter').value.trim();
  const maxMinutes=$('timeFilter').valueAsNumber;
  positionRecipeResults(Boolean(q||ingredient||Number.isFinite(maxMinutes))||($('searchOptions').open && (Boolean(window.nutritionFilterActive?.())||Boolean(window.recipeExclusionsActive?.()))));
- let list=R.filter(r=>(window.recipeMeetsNutrition?.(r)??true)&&(window.recipeMeetsExclusions?.(r)??true)&&(country==='전체'||r.country===country)&&(type==='전체'||primaryCategoryById.get(r.id)===type)&&(chef==='전체'||r.chef===chef)&&(!favsOnly||favorites.includes(r.id))&&(!q||matchesRecipeQuery(r,q,compact))&&(!ingredient||r.ingredients.some(item=>searchKey(item.name).includes(ingredient)))&&(!Number.isFinite(maxMinutes)||(Number.isFinite(r.time)&&r.time<=maxMinutes)));if($('sort').value==='quick')list.sort((a,b)=>a.time-b.time);if($('sort').value==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ko'));$('listTitle').textContent=(q||ingredient||Number.isFinite(maxMinutes))||window.nutritionFilterActive?.()||window.recipeExclusionsActive?.()?'검색 결과':favsOnly?'내 즐겨찾기':chef!=='전체'?chef+' 레시피':type!=='전체'?type:country==='전체'?'모든 레시피':country+' 레시피';$('count').textContent=list.length+'개의 레시피';
+ let list=R.filter(r=>(window.recipeMeetsNutrition?.(r)??true)&&(window.recipeMeetsExclusions?.(r)??true)&&(country==='전체'||r.country===country)&&(type==='전체'||primaryCategoryById.get(r.id)===type)&&(chef==='전체'||r.chef===chef)&&(!favsOnly||favorites.includes(r.id))&&(!q||matchesRecipeQuery(r,q,compact))&&(!ingredient||(window.recipeIngredientMatches?.(r,ingredient) ?? r.ingredients.some(item=>searchKey(item.name).includes(searchKey(ingredient)))))&&(!Number.isFinite(maxMinutes)||(Number.isFinite(r.time)&&r.time<=maxMinutes)));if($('sort').value==='quick')list.sort((a,b)=>a.time-b.time);if($('sort').value==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ko'));$('listTitle').textContent=(q||ingredient||Number.isFinite(maxMinutes))||window.nutritionFilterActive?.()||window.recipeExclusionsActive?.()?'검색 결과':favsOnly?'내 즐겨찾기':chef!=='전체'?chef+' 레시피':type!=='전체'?type:country==='전체'?'모든 레시피':country+' 레시피';$('count').textContent=list.length+'개의 레시피';
  $('empty').classList.toggle('hidden',list.length>0);
  if (keepExpanded!==true) visibleLimit=pageSize;
  matchedRecipes=list;
@@ -229,6 +229,7 @@ function warmHomeInit(){
  $('timeFilter').oninput=draw;
  $('resetSearch').onclick=()=>{
   $('ingredientFilter').value='';
+  $('ingredientFilter').dispatchEvent(new Event('input'));
   $('timeFilter').value='';
   $('search').value='';
   $('sort').value='default';

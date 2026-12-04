@@ -84,3 +84,6 @@ header .navlinks button.active { background: var(--home-accent) !important; colo
 @media (max-width: 700px) {
   #categoryGallery { grid-template-columns: repeat(3,minmax(0,1fr)); min-block-size: 194px; }
 }
+#quickIngredients { margin: 0 0 12px; }
+#quickIngredients button { min-height: 44px; }
+#quickIngredients button.active { color: var(--home-ink); background: var(--home-apricot); border-color: #a3623d; }

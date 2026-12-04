@@ -1,8 +1,61 @@
+import { ingredientId } from './fridge-model.js';
 import { cookingSessionsKey, getCookingSessions, isCurrentSession } from './cooking-session-model.js';
 
 const byId = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[data-tab]')];
 const my = byId('homeMy');
+
+const ingredientFilter = byId('ingredientFilter');
+const ingredientShortcuts = byId('quickIngredients');
+const ingredientFamilies = new Map([
+  ['돼지고기', /돼지고기|돼지앞다리|삼겹살|목살|항정살/],
+  ['소고기', /소고기|쇠고기|소불고기|소양지/],
+  ['닭고기', /닭고기|닭다리|닭가슴살|닭정육|닭날개|손질닭|닭볶음탕용닭|^닭$/],
+  ['달걀', /달걀|계란/],
+  ['두부', /두부/],
+  ['감자', /^(?:손질한|껍질벗긴)?감자$/],
+  ['양파', /양파/],
+  ['김치', /김치(?!국물)/],
+]);
+const ingredientTerms = value => value.split(/[,，+]/u).map(word=>word.trim()).filter(Boolean);
+const normalizedIngredients = new WeakMap();
+window.recipeIngredientMatches = (recipe,value) => {
+  let names = normalizedIngredients.get(recipe);
+  if (!names) {
+    names = recipe.ingredients.map(({name})=>ingredientId(name.replace(/\([^)]*\)/gu,'')));
+    normalizedIngredients.set(recipe,names);
+  }
+  return ingredientTerms(value).every(word=>{
+    const id = ingredientId(word);
+    const family = ingredientFamilies.get(id);
+    return names.some(name=>family ? family.test(name) : name.includes(id));
+  });
+};
+ingredientShortcuts.replaceChildren(...[...ingredientFamilies.keys()].filter(name=>
+  R.some(recipe=>window.recipeIngredientMatches(recipe,name))
+).map(name=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=name;
+  button.setAttribute('aria-pressed','false');
+  button.onclick=()=>{
+    const terms=ingredientTerms(ingredientFilter.value);
+    const retained=terms.filter(word=>ingredientId(word)!==name);
+    if (retained.length===terms.length) retained.push(name);
+    ingredientFilter.value=retained.join(', ');
+    ingredientFilter.dispatchEvent(new Event('input'));
+    ingredientShortcuts.scrollIntoView({block:'nearest'});
+  };
+  return button;
+}));
+ingredientFilter.addEventListener('input',()=>{
+  const selected=new Set(ingredientTerms(ingredientFilter.value).map(ingredientId));
+  for(const button of ingredientShortcuts.children){
+    const active=selected.has(button.textContent);
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',String(active));
+  }
+});
 
 function activate(tab) {
   for (const button of tabs) {

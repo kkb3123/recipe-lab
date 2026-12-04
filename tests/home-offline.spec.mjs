@@ -69,7 +69,7 @@ test('keeps the old offline release after a failed update and activates the next
   const {readFile} = await import('node:fs/promises');
   const mime = {html:'text/html',css:'text/css',js:'text/javascript',png:'image/png',
     webmanifest:'application/manifest+json',webp:'image/webp'};
-  let release = '1.8.0-dev.3';
+  let release = '1.8.0-dev.4';
   let rejectAsset = false;
   const server = createServer(async (request,response) => {
     const path = new URL(request.url,'http://localhost').pathname.slice(1) || 'index.html';
@@ -77,7 +77,7 @@ test('keeps the old offline release after a failed update and activates the next
       if (rejectAsset && path === 'home.css') throw Error('missing update asset');
       const extension = path.split('.').at(-1);
       let body = await readFile(new URL('../public/'+path,import.meta.url));
-      if (['recipe-worker.js','index.html'].includes(path)) body = body.toString().replaceAll('1.8.0-dev.3',release);
+      if (['recipe-worker.js','index.html'].includes(path)) body = body.toString().replaceAll('1.8.0-dev.4',release);
       response.writeHead(200,{'Content-Type':mime[extension] || 'application/octet-stream','Cache-Control':'max-age=0'});
       response.end(body);
     } catch { response.writeHead(503).end(); }
@@ -111,12 +111,12 @@ test('keeps the old offline release after a failed update and activates the next
     expect(await updateAndWait()).toBe('redundant');
     await context.setOffline(true);
     await page.reload();
-    await expect(version(page)).toHaveAttribute('content','1.8.0-dev.3');
+    await expect(version(page)).toHaveAttribute('content','1.8.0-dev.4');
     await context.setOffline(false);
     rejectAsset = false;
     release = 'test-next';
     expect(await updateAndWait()).toBe('installed');
-    await expect(version(page)).toHaveAttribute('content','1.8.0-dev.3');
+    await expect(version(page)).toHaveAttribute('content','1.8.0-dev.4');
     await page.goto('about:blank');
     await page.goto(base);
     await expect(version(page)).toHaveAttribute('content','test-next');
@@ -146,6 +146,27 @@ test('combines representative category, cuisine, ingredient and time without cha
   await page.locator('#resetSearch').click();
   await expect(page.locator('#ingredientFilter')).toHaveValue('');
   await expect(page.locator('#timeFilter')).toHaveValue('');
-  await expect(page.locator('#recipes article')).toHaveCount(88);
+  await expect(page.locator('#recipes article')).toHaveCount(90);
   expect(await page.evaluate(()=>localStorage.getItem('recipeLabFavorites'))).toBe('[75]');
+});
+
+test('ingredient shortcuts use aliases and combine with the saved exclusion settings', async ({page})=>{
+  await page.goto('/');
+  const quick=page.getByRole('group',{name:'주재료 바로가기'});
+  const egg=quick.getByRole('button',{name:'달걀',exact:true});
+  await egg.click();
+  await expect(egg).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('#recipes [data-id="89"]')).toBeAttached();
+  await page.locator('#searchOptions > summary').click();
+  await page.locator('#ingredientFilter').fill('계란, 양파');
+  await expect(egg).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('#recipes [data-id="89"]')).toBeAttached();
+  await expect(page.locator('#recipes [data-id="1"]')).toHaveCount(0);
+  await page.locator('#ingredientExclusions > summary').click();
+  await page.locator('#excludeName').fill('양배추');
+  await page.locator('#excludeForm button').click();
+  await expect(page.locator('#recipes [data-id="89"]')).toHaveCount(0);
+  await page.reload();
+  await egg.click();
+  await expect(page.locator('#recipes [data-id="89"]')).toHaveCount(0);
 });
