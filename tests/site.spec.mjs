@@ -34,6 +34,9 @@ test('lists all recipes, searches, and filters by cuisine and chef', async ({ pa
   expect(await cards.count()).toBeLessThan(91);
   await page.locator('#categories').getByRole('button', { name: '전체', exact: true }).click();
   await page.locator('#chefs').getByRole('button', { name: '류수영', exact: true }).click();
+  await expect(page.locator('#recipeDiscovery + #recipeResults + section[aria-labelledby="seasonTitle"]')).toHaveCount(1);
+  await expect(page.locator('#recipeDiscovery > section:last-child')).toHaveAttribute('aria-labelledby','chefHeading');
+  await expect(page.locator('#listTitle')).toHaveText('류수영 레시피');
   await expect(cards).toHaveCount(46);
   await page.locator('#sort').selectOption('quick');
   await expect(cards).toHaveCount(46);
