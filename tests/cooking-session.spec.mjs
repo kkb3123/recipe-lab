@@ -96,7 +96,7 @@ test('reports the right source and cooking stage and fits 360, 390 and 412 pixel
   }
 });
 
-test('rejects both pre-correction sessions and starts the corrected recipe at step one',async({page})=>{
+test('rejects pre-correction sessions and starts the corrected recipe at step one',async({page})=>{
   const {readFile}=await import('node:fs/promises');
   const {createCookingSession}=await import('../public/cooking-session-model.js');
   const old=JSON.parse(await readFile(new URL('./fixtures/pre-correction-recipes.json',import.meta.url),'utf8'));
@@ -108,7 +108,7 @@ test('rejects both pre-correction sessions and starts the corrected recipe at st
   await page.locator('.home-menu').click();
   await page.getByRole('button',{name:'요리 세션 기록'}).click();
   const history=page.locator('#cookingHistory');
-  await expect(history.getByText(/레시피 변경 또는 기록/)).toHaveCount(2);
+  await expect(history.getByText(/레시피 변경 또는 기록/)).toHaveCount(old.length);
   await expect(history.getByRole('button',{name:/이어하기/})).toHaveCount(0);
   await page.locator('#closeCookingHistory').click();
   for(const recipe of old){

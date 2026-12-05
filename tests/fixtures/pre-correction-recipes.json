@@ -143,5 +143,171 @@
     "sourceUrl": "https://www.youtube.com/watch?v=SRLWoE9jyAs",
     "sourceTitle": "KBS 편스토랑 공식 레시피 모음",
     "sourceNote": "KBS 공식 영상에 요리명이 확인되며 계량은 별도 가정용 참고치입니다."
+  },
+  {
+    "id": 44,
+    "name": "평생 떡볶이",
+    "country": "한식",
+    "type": "간식",
+    "emoji": "🍲",
+    "time": 25,
+    "ingredients": [
+      {
+        "name": "밀떡",
+        "amount": 500.0,
+        "unit": "g"
+      },
+      {
+        "name": "어묵",
+        "amount": 4.0,
+        "unit": "장"
+      },
+      {
+        "name": "대파",
+        "amount": 1.0,
+        "unit": "대"
+      },
+      {
+        "name": "물",
+        "amount": 600.0,
+        "unit": "ml"
+      },
+      {
+        "name": "고춧가루",
+        "amount": 4.0,
+        "unit": "큰술"
+      },
+      {
+        "name": "설탕",
+        "amount": 4.0,
+        "unit": "큰술"
+      },
+      {
+        "name": "진간장",
+        "amount": 2.0,
+        "unit": "큰술"
+      },
+      {
+        "name": "굴소스",
+        "amount": 2.0,
+        "unit": "큰술"
+      },
+      {
+        "name": "고추장",
+        "amount": 2.0,
+        "unit": "큰술"
+      },
+      {
+        "name": "다진 마늘",
+        "amount": 0.5,
+        "unit": "큰술"
+      },
+      {
+        "name": "굵은소금",
+        "amount": 0.33,
+        "unit": "큰술"
+      },
+      {
+        "name": "식용유",
+        "amount": 1.0,
+        "unit": "큰술"
+      }
+    ],
+    "steps": [
+      "고춧가루·설탕 3큰술·간장·굴소스·고추장·식용유를 섞어 양념장을 만든다.",
+      "팬에 대파·어묵·마늘·설탕 1큰술·소금·물을 넣고 끓인다.",
+      "떡을 넣어 중불에서 1~2분 끓인 뒤 양념장을 넣는다.",
+      "뚜껑을 열고 약불에서 약 4분 졸여 완성한다."
+    ],
+    "prep": [
+      "대파와 어묵을 썰고 떡을 준비한다."
+    ],
+    "tip": "양념장은 처음부터 전부 넣지 말고 간을 보며 조절한다.",
+    "chef": "류수영",
+    "baseServings": 2,
+    "sourceUrl": "https://www.10000recipe.com/recipe/print.html?seq=7007106",
+    "sourceTitle": "공개된 류수영 평생 떡볶이 재현 레시피",
+    "sourceNote": "공개된 재현 레시피를 바탕으로 재정리했습니다."
+  },
+  {
+    "id": 46,
+    "name": "평생 김치찌개",
+    "country": "한식",
+    "type": "국·찌개",
+    "emoji": "🍲",
+    "time": 50,
+    "ingredients": [
+      {
+        "name": "신김치",
+        "amount": 600.0,
+        "unit": "g"
+      },
+      {
+        "name": "돼지 앞다리살",
+        "amount": 300.0,
+        "unit": "g"
+      },
+      {
+        "name": "김칫국물",
+        "amount": 100.0,
+        "unit": "ml"
+      },
+      {
+        "name": "양파",
+        "amount": 1.0,
+        "unit": "개"
+      },
+      {
+        "name": "대파",
+        "amount": 1.0,
+        "unit": "대"
+      },
+      {
+        "name": "두부",
+        "amount": 0.5,
+        "unit": "모"
+      },
+      {
+        "name": "다진 마늘",
+        "amount": 1.0,
+        "unit": "큰술"
+      },
+      {
+        "name": "새우젓",
+        "amount": 1.0,
+        "unit": "큰술"
+      },
+      {
+        "name": "진간장",
+        "amount": 2.0,
+        "unit": "큰술"
+      },
+      {
+        "name": "고춧가루",
+        "amount": 2.0,
+        "unit": "큰술"
+      },
+      {
+        "name": "물",
+        "amount": 900.0,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "중불로 달군 냄비에 식용유를 두르고 돼지고기를 볶는다.",
+      "다진 마늘과 새우젓을 넣어 볶다가 간장과 고춧가루를 넣고 불을 끈다.",
+      "물을 붓고 다시 센불로 올려 양파·대파·김치·김칫국물을 넣는다.",
+      "끓어오르면 뚜껑을 덮어 중약불에서 30~40분 끓인다.",
+      "두부를 넣고 따뜻해질 때까지 더 끓여 완성한다."
+    ],
+    "prep": [
+      "김치를 썰고 돼지고기와 두부, 양파, 대파를 준비한다."
+    ],
+    "tip": "김치를 먼저 볶지 않는 방식. 새우젓으로 감칠맛을 낸다.",
+    "chef": "류수영",
+    "baseServings": 2,
+    "sourceUrl": "https://www.news1.kr/entertain/broadcast-tv/5282183",
+    "sourceTitle": "2024년 편스토랑 방송 조리 과정 보도",
+    "sourceNote": "방송을 설명한 보도 내용에 따라 재구성했습니다. 물 계량은 가정용 참고치입니다."
   }
 ]
