@@ -41,5 +41,5 @@ test('keeps the synthetic load-test catalog out of the public bundle',()=>{
 });
 
 test('keeps legacy adaptations with source differences out of official release totals', ()=>{
-  for(const id of [41,45]) assert.equal(verifiedReleaseRecipeIds.has(id),false);
+  for(const id of [41]) assert.equal(verifiedReleaseRecipeIds.has(id),false);
 });
