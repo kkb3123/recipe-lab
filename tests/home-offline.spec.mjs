@@ -139,8 +139,9 @@ test('combines representative category, cuisine, ingredient and time without cha
   await page.locator('#categories').getByRole('button',{name:'한식',exact:true}).click();
   await page.locator('#ingredientFilter').fill('통삼겹살');
   await page.locator('#timeFilter').fill('90');
-  await expect(page.locator('#recipes article')).toHaveCount(1);
-  await expect(page.locator('#recipes article')).toHaveAttribute('data-id','75');
+  await expect(page.locator('#recipes article')).toHaveCount(2);
+  await expect(page.locator('#recipes [data-id="75"]')).toBeVisible();
+  await expect(page.locator('#recipes [data-id="98"]')).toBeVisible();
   await page.locator('#timeFilter').fill('10');
   await expect(page.locator('#empty')).toBeVisible();
   await page.locator('#resetSearch').click();
