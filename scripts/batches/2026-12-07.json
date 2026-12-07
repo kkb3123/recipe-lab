@@ -1,0 +1,335 @@
+{
+  "items": [
+    {
+      "action": "add",
+      "recipe": {
+        "id": 98,
+        "name": "마늘수육",
+        "chef": "류수영",
+        "country": "한식",
+        "type": "고기",
+        "emoji": "🍲",
+        "time": 38,
+        "baseServings": null,
+        "difficulty": "보통",
+        "sourceTitle": "KBS 신상출시 편스토랑 190회",
+        "sourceUrl": "https://pbbs.kbs.co.kr/clip/read.html?bbs_id=T2019-0286-04-296340&id=1275407&post_no=1324",
+        "ingredients": [
+          {
+            "name": "껍질 붙은 통삼겹살",
+            "amount": 600,
+            "unit": "g"
+          },
+          {
+            "name": "마늘",
+            "amount": 1,
+            "unit": "공기"
+          },
+          {
+            "name": "식용유",
+            "amount": 1,
+            "unit": "바퀴"
+          },
+          {
+            "name": "굵은소금",
+            "amount": null,
+            "unit": "원문",
+            "quantityText": "고기 한 덩어리당 약 두 꼬집 (원문)"
+          },
+          {
+            "name": "식용유(추가)",
+            "amount": null,
+            "unit": "원문",
+            "quantityText": "마늘 1/3이 기름에 닿도록 필요할 때만 (원문)",
+            "optional": true
+          },
+          {
+            "name": "양념 황석어젓",
+            "amount": null,
+            "unit": "원문",
+            "quantityText": "곁들임, 정량 미기재 (원문)",
+            "optional": true
+          }
+        ],
+        "prep": [
+          "통삼겹을 네 덩이로 자릅니다. 껍질에 큰 X 칼집을 넣고 고기 모든 면에 굵은소금을 문질러 밑간합니다."
+        ],
+        "steps": [
+          "두꺼운 스테인리스 냄비를 중불에서 3~4분 달군 뒤 식용유를 한 바퀴 두릅니다.",
+          "고기 껍질을 아래로 넣고 뚜껑을 덮어 약불로 낮춥니다. 뒤집을 때마다 뚜껑을 다시 닫으며 모든 면을 약 10분 익힙니다.",
+          "마늘 한 공기를 넣어 뚜껑을 덮고 10분 익힙니다. 마늘이 타지 않게 중간에 냄비를 흔들고 지방이 부족하면 기름을 추가합니다.",
+          "마늘 위에 고기를 얹고 뚜껑을 덮어 약불에서 5분 익힙니다.",
+          "고기를 접시에 옮기고 대접으로 덮어 5분 쉰 다음 먹기 좋은 크기로 썹니다."
+        ],
+        "tip": "마늘의 1/3쯤이 기름에 닿게 살피고 뚜껑을 닫아 냄비 안의 열기를 유지하세요.",
+        "sourceNote": "기준 인분 미기재. 통삼겹 1근은 원문에 병기된 600g입니다. 마늘 공기와 소금 꼬집을 중량으로 환산하지 않았습니다. 조리 시간은 휴지를 포함한 예상입니다."
+      },
+      "category": "찜·수육",
+      "photo": {
+        "url": "assets/recipe-98.webp",
+        "thumbnail": "assets/recipe-98.webp",
+        "credit": "AI 생성 참고 이미지 · OpenAI ImageGen",
+        "source": "https://github.com/kkb3123/recipe-lab/blob/main/docs/recipe-photo-queue.md#12월-7일-ai-참고-이미지",
+        "rights": "ai-generated",
+        "license": "프로젝트 AI 참고 이미지 사용 기록"
+      },
+      "sourceType": "official-post",
+      "servingsStatus": "not-stated",
+      "conversionNote": "기준 인분 미기재. 통삼겹 1근은 원문에 병기된 600g입니다. 마늘 공기와 소금 꼬집을 중량으로 환산하지 않았습니다. 조리 시간은 휴지를 포함한 예상입니다."
+    },
+    {
+      "action": "correct",
+      "recipe": {
+        "id": 47,
+        "name": "만 원 닭볶음탕",
+        "chef": "류수영",
+        "country": "한식",
+        "type": "고기",
+        "emoji": "🍲",
+        "time": 45,
+        "baseServings": null,
+        "difficulty": "보통",
+        "sourceTitle": "KBS 신상출시 편스토랑 215회",
+        "sourceUrl": "https://pbbs.kbs.co.kr/clip/read.html?bbs_id=T2019-0286-04-296340&id=1357018&post_no=1565",
+        "ingredients": [
+          {
+            "name": "닭볶음탕용 닭",
+            "amount": 1,
+            "unit": "마리"
+          },
+          {
+            "name": "감자",
+            "amount": 2,
+            "unit": "개"
+          },
+          {
+            "name": "대파",
+            "amount": 1,
+            "unit": "대"
+          },
+          {
+            "name": "양파",
+            "amount": 1,
+            "unit": "개"
+          },
+          {
+            "name": "청양고추",
+            "amount": 4,
+            "unit": "개"
+          },
+          {
+            "name": "진간장",
+            "amount": 8,
+            "unit": "큰술"
+          },
+          {
+            "name": "고춧가루",
+            "amount": 4,
+            "unit": "큰술"
+          },
+          {
+            "name": "설탕",
+            "amount": 3,
+            "unit": "큰술"
+          },
+          {
+            "name": "다진 마늘",
+            "amount": 1,
+            "unit": "큰술"
+          },
+          {
+            "name": "쌈장",
+            "amount": 1,
+            "unit": "듬뿍 큰술"
+          },
+          {
+            "name": "소금",
+            "amount": 3,
+            "unit": "꼬집"
+          },
+          {
+            "name": "물",
+            "amount": 1,
+            "unit": "L"
+          },
+          {
+            "name": "식용유",
+            "amount": 1,
+            "unit": "큰술",
+            "optional": true
+          },
+          {
+            "name": "고명용 고추",
+            "amount": null,
+            "unit": "원문",
+            "quantityText": "선택, 정량 미기재 (원문)",
+            "optional": true
+          }
+        ],
+        "prep": [
+          "닭에 남은 내장은 제거하고 기름은 남깁니다. 감자는 껍질을 벗겨 1cm 두께로 썹니다. 대파·양파·청양고추를 썹니다."
+        ],
+        "steps": [
+          "예열한 웍에 기름진 닭 조각부터 껍질이 바닥을 향하게 놓습니다. 소금 세 꼬집을 뿌려 강불에서 뒤적이지 않고 3분 굽습니다.",
+          "닭기름이 나오면 마늘과 대파를 넣어 볶습니다. 진간장을 넣어 끓인 뒤 중불로 낮춰 고춧가루와 설탕을 더해 볶습니다.",
+          "고추기름이 나오면 물 1L와 쌈장을 넣어 강불로 끓입니다. 끓으면 뚜껑을 덮어 10분 끓입니다.",
+          "감자·양파·청양고추를 넣고 뚜껑을 덮어 중불로 15분 익힙니다. 간을 보고 필요하면 더 졸입니다."
+        ],
+        "tip": "감자는 웍 가장자리에 넣습니다. 닭에 기름기가 적으면 원문대로 식용유 1큰술을 사용할 수 있습니다.",
+        "sourceNote": "기준 인분 미기재. 원문의 닭 개수와 숟가락 계량을 유지했습니다. 단계별 시간은 공식 원문을 따르고 전체 시간은 예상입니다."
+      },
+      "category": "찜·수육",
+      "photo": {
+        "url": "assets/recipe-47.webp",
+        "thumbnail": "assets/recipe-47.webp",
+        "credit": "AI 생성 참고 이미지 · OpenAI ImageGen",
+        "source": "https://github.com/kkb3123/recipe-lab/blob/main/docs/recipe-photo-queue.md#ai-보완-45-49-75-78",
+        "rights": "ai-generated",
+        "license": "프로젝트 생성 이미지"
+      },
+      "sourceType": "official-post",
+      "servingsStatus": "not-stated",
+      "conversionNote": "기준 인분 미기재. 원문의 닭 개수와 숟가락 계량을 유지했습니다. 단계별 시간은 공식 원문을 따르고 전체 시간은 예상입니다.",
+      "beforeHash": "638403144aea874e0a2d253d5d2d2c72b4d7c35d6f89e30c7dfb8376664d07f9"
+    },
+    {
+      "action": "correct",
+      "recipe": {
+        "id": 49,
+        "name": "부대찌개",
+        "chef": "류수영",
+        "country": "한식",
+        "type": "국·찌개",
+        "emoji": "🍲",
+        "time": 30,
+        "baseServings": null,
+        "difficulty": "보통",
+        "sourceTitle": "KBS 신상출시 편스토랑 140회",
+        "sourceUrl": "https://pbbs.kbs.co.kr/clip/read.html?bbs_id=T2019-0286-04-296340&id=1166938&post_no=893",
+        "ingredients": [
+          {
+            "name": "사리곰탕 라면",
+            "amount": 1,
+            "unit": "봉"
+          },
+          {
+            "name": "육수용 물",
+            "amount": 1,
+            "unit": "L"
+          },
+          {
+            "name": "마늘",
+            "amount": 1,
+            "unit": "공기"
+          },
+          {
+            "name": "스팸",
+            "amount": 1,
+            "unit": "캔"
+          },
+          {
+            "name": "프랑크 소시지",
+            "amount": 3,
+            "unit": "개"
+          },
+          {
+            "name": "양배추",
+            "amount": 0.125,
+            "unit": "통"
+          },
+          {
+            "name": "대파",
+            "amount": 1,
+            "unit": "대"
+          },
+          {
+            "name": "양파",
+            "amount": 0.5,
+            "unit": "개"
+          },
+          {
+            "name": "체다치즈",
+            "amount": 2,
+            "unit": "장"
+          },
+          {
+            "name": "베이크드 빈스",
+            "amount": 4,
+            "unit": "듬뿍 밥숟가락"
+          },
+          {
+            "name": "케첩",
+            "amount": 2,
+            "unit": "밥숟가락"
+          },
+          {
+            "name": "밀떡",
+            "amount": 2,
+            "unit": "줌"
+          },
+          {
+            "name": "고추장",
+            "amount": 1,
+            "unit": "듬뿍 밥숟가락"
+          },
+          {
+            "name": "고춧가루(양념장)",
+            "amount": 1,
+            "unit": "듬뿍 밥숟가락"
+          },
+          {
+            "name": "고춧가루(직접 투입)",
+            "amount": 0.5,
+            "unit": "밥숟가락"
+          },
+          {
+            "name": "간장",
+            "amount": 1,
+            "unit": "밥숟가락"
+          },
+          {
+            "name": "멸치액젓",
+            "amount": 1,
+            "unit": "밥숟가락"
+          },
+          {
+            "name": "설탕",
+            "amount": 1,
+            "unit": "작은술"
+          },
+          {
+            "name": "후추",
+            "amount": null,
+            "unit": "원문",
+            "quantityText": "정량 미기재 (원문)"
+          }
+        ],
+        "prep": [
+          "사리곰탕 분말 스프를 물 1L에 풉니다. 스팸은 얇게, 소시지 하나는 동그랗게, 둘은 사선으로 썹니다. 대파·양배추·양파를 썹니다.",
+          "고추장·양념장용 고춧가루·간장·멸치액젓·설탕을 섞고 마늘 한 공기를 갈아둡니다."
+        ],
+        "steps": [
+          "냄비에 스팸·소시지·채소·치즈·베이크드 빈스·건더기 스프와 밀떡을 담아 중불에 올립니다.",
+          "섞은 양념장 듬뿍 1밥숟가락, 간 마늘 듬뿍 3밥숟가락, 케첩, 직접 투입용 고춧가루와 후추를 넣고 준비한 육수 중 700ml를 붓습니다.",
+          "뚜껑을 덮고 5분 끓인 뒤 뚜껑을 열어 한소끔 더 끓입니다.",
+          "같은 봉지의 라면 사리를 넣고 면이 익을 때까지 끓입니다."
+        ],
+        "tip": "남은 육수와 양념장은 끓이면서 간을 보고 더할 수 있습니다.",
+        "sourceNote": "기준 인분 미기재. 육수 1L 중 700ml를 먼저 사용합니다. 마늘 한 공기와 양념장은 준비 분량이며 전량을 넣지 않습니다. 밥숟가락을 환산하지 않았습니다. 전체 시간은 예상입니다."
+      },
+      "category": "찌개·전골",
+      "photo": {
+        "url": "assets/recipe-49.webp",
+        "thumbnail": "assets/recipe-49.webp",
+        "credit": "AI 생성 참고 이미지 · OpenAI ImageGen",
+        "source": "https://github.com/kkb3123/recipe-lab/blob/main/docs/recipe-photo-queue.md#ai-보완-45-49-75-78",
+        "rights": "ai-generated",
+        "license": "프로젝트 생성 이미지"
+      },
+      "sourceType": "official-post",
+      "servingsStatus": "not-stated",
+      "conversionNote": "기준 인분 미기재. 육수 1L 중 700ml를 먼저 사용합니다. 마늘 한 공기와 양념장은 준비 분량이며 전량을 넣지 않습니다. 밥숟가락을 환산하지 않았습니다. 전체 시간은 예상입니다.",
+      "beforeHash": "3223ef50893ace77ae4279a01692ca2e6967265bebfb34c8abb259094802a0c9"
+    }
+  ]
+}
