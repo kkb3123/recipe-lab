@@ -240,3 +240,27 @@ $meal('mealNutritionReview').onclick = () => {
     $meal('mealNutritionValues').replaceChildren();
   }
 };
+
+import { installAutoPlan } from './auto-plan.js';
+
+const autoPlan = installAutoPlan({
+  recipes:R,
+  get storage(){ return localStorage; },
+  edit() {
+    if (!$meal('fridgeDialog').open) $meal('openFridge').click();
+  },
+  saved(next,start,count) {
+    if ($meal('fridgeDialog').open) $meal('fridgeDialog').close();
+    $meal('mealDate').value=start;
+    if (!modal.open) open();
+    else {plan=next; render();}
+    modal.scrollTop=0;
+    message(count+'끼를 저장했어요. 다른 주의 메뉴는 다음 주에서 확인해 주세요.');
+  }
+});
+$meal('mealAuto').onclick=()=>{
+  if (!$meal('mealEditor').hidden) return message('편집 중인 끼니를 저장하거나 취소해 주세요.');
+  if (String(plan.family)!==$meal('mealFamily').value) return message('변경한 가족 인분을 먼저 저장해 주세요.');
+  autoPlan($meal('mealDate').value||today());
+};
+$meal('fridgeAuto').onclick=()=>autoPlan(modal.open ? $meal('mealDate').value : today());

@@ -1,4 +1,4 @@
-const VERSION = '1.8.0-dev.9';
+const VERSION = '1.9.0-dev.1';
 const PREFIX = 'recipe-lab-offline-';
 const CACHE = PREFIX + VERSION;
 const scope = new URL(self.registration.scope);
@@ -6,6 +6,7 @@ const core = [
   'index.html','recipe-catalog.js','recipe-app.js','manifest.webmanifest','photo-credits.html',
   'home.css','cooking-mode.css','fridge.css','meal-plan.css','pantry-quantity.css','nutrition.css',
   'home.js','cooking-mode.js','cooking-session-model.js','data-backup.js','fridge-model.js','fridge.js',
+  'auto-plan.css','auto-plan-model.js','auto-plan.js',
   'meal-plan-model.js','meal-plan.js','nutrition-data.js','nutrition-model.js','nutrition.js',
   'pantry-quantity-model.js','pantry-quantity.js','personal-data.js','personal.js','verified-step-amounts.js',
   'assets/recipe-1-card.webp','assets/recipe-3-card.webp','icons/icon-64.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png',
