@@ -99,3 +99,9 @@ test('stale suggestions and invalid local data fail without overwriting',()=>{
   assert.throws(()=>readPlanner(storage));
   assert.equal(storage.getItem(mealPlanKey),'{"slots":null}');
 });
+test('rotate primary ingredients when another equally stocked recipe is available',()=>{
+  const {ctx}=fixture();ctx.pantry.push('감자');
+  const potato=egg(3,{ingredients:[{name:'감자',amount:1,unit:'개'}]});
+  const result=propose([egg(1),egg(2),potato],ctx,multi,plus);
+  assert.deepEqual(result.suggestions.map(i=>i.recipe.id),[1,3,2]);
+});

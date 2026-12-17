@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { expect,test } from '@playwright/test';
+const releaseVersion = JSON.parse(readFileSync(new URL('../package.json', import.meta.url),'utf8')).version;
 
 async function selectRecipe(page,id,query){
   await page.locator('#search').fill(query);
@@ -86,7 +88,7 @@ test('reports the right source and cooking stage and fits 360, 390 and 412 pixel
   await report.getByLabel('사용자 메모').fill('양념을 다시 확인하고 싶어요.');
   const output=await report.getByLabel('보고서 내용').inputValue();
   expect(output).toContain('레시피 ID · 78');
-  expect(output).toContain('앱 버전 · 1.8.0-dev.9');
+  expect(output).toContain('앱 버전 · '+releaseVersion);
   expect(output).toContain('id=1362328');
   expect(output).toContain('문제 단계 · 조리 2단계');
   expect(output).toContain('양념을 다시 확인하고 싶어요.');

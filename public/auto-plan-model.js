@@ -63,6 +63,7 @@ export function propose(recipes,context,options,until=0) {
     preferences.every(p=>assessIngredient(r,p.kind,p.label)==='absent'))
     .map(recipe=>({recipe, items:usageFromRecipe(recipe,plan.family).filter(i=>!i.optional)}));
   const suggestions=[];
+  let lastMain = new Set();
   for (const key of empty) {
     let best;
     for (const {recipe,items} of candidates) {
@@ -79,11 +80,15 @@ export function propose(recipes,context,options,until=0) {
       }
       const main = matched.filter(item=>!basic.has(item.id));
       if (!main.length || missing.length>(mode==='extra'?2:0) || (mode==='exact' && uncertain.length)) continue;
-      const score = -missing.length*100 + 20*matched.length/rows.length +
+      const repeated = main.filter(i=>lastMain.has(i.id)).length;
+      const light = ['간식','디저트','분식'].includes(recipe.type) || /토스트|호빵/.test(recipe.name);
+      const mealPenalty = !key.endsWith('/아침') && light ? 6 : 0;
+      const score = -missing.length*100 + 20*matched.length/rows.length - mealPenalty - 3*repeated +
         (prefer && favorites.includes(recipe.id)?8:0) + Math.min(main.length,5) - 4*uncertain.length/rows.length;
       if (!best || score>best.score) best={key,recipe,rows,missing,uncertain,score};
     }
     if (!best) break;
+    lastMain = new Set(best.rows.filter(i=>!basic.has(i.id)).map(i=>i.id));
     used.add(best.recipe.id);
     reserve(remaining,best.rows);
     suggestions.push(best);
