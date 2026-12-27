@@ -87,3 +87,55 @@ header .navlinks button.active { background: var(--home-accent) !important; colo
 #quickIngredients { margin: 0 0 12px; }
 #quickIngredients button { min-height: 44px; }
 #quickIngredients button.active { color: var(--home-ink); background: var(--home-apricot); border-color: #a3623d; }
+
+/* Keep the recipe name and photo as the focus of each group. */
+:root {
+  --home-paper: #fffcf6;
+  --home-ink: #302821;
+  --home-accent: #a93527;
+  --home-apricot: #f8e7df;
+  --home-divider: #e5d9ca;
+}
+
+main .hero {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  padding-inline: 0 !important;
+}
+
+main .hero .hero-pill {
+  background: transparent !important;
+  color: var(--home-accent) !important;
+  padding-inline: 0;
+}
+
+main .search #searchBtn,
+header .navlinks button.active {
+  color: white !important;
+}
+
+main .quick-links {
+  border-block: 1px solid var(--home-divider);
+}
+
+main .quick-links button {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 6px;
+}
+
+.home-recipe {
+  border: 0;
+  border-bottom: 1px solid var(--home-divider);
+  border-radius: 0;
+  background: transparent;
+}
+
+.home-photo { border-radius: 6px; }
+#recipes .recipe { box-shadow: none !important; }
+#fridgeDialog .fridge-card {
+  box-shadow: none;
+  border-radius: 0;
+  border-width: 0 0 1px;
+}
