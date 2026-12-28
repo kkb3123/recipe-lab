@@ -149,7 +149,7 @@ test('combines representative category, cuisine, ingredient and time without cha
   await page.locator('#resetSearch').click();
   await expect(page.locator('#ingredientFilter')).toHaveValue('');
   await expect(page.locator('#timeFilter')).toHaveValue('');
-  await expect(page.locator('#recipes article')).toHaveCount(96);
+  await expect(page.locator('#recipes article')).toHaveCount(48);
   expect(await page.evaluate(()=>localStorage.getItem('recipeLabFavorites'))).toBe('[75]');
 });
 

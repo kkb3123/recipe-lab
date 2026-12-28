@@ -21,13 +21,13 @@ for (const size of [360,500]) {
     });
     await page.goto('/');
     const grid=page.locator('#recipes article');
-    await expect(grid).toHaveCount(96);
+    await expect(grid).toHaveCount(48);
     await expect(page.locator('#count')).toContainText(`${size}개`);
     expect(await page.evaluate(()=>Object.values(primaryCategoryGroups).flat().length)).toBe(size);
-    expect(await page.locator('#recipes img').count()).toBeLessThan(96);
+    expect(await page.locator('#recipes img').count()).toBeLessThan(48);
     const start=Date.now();
     await page.locator('#moreRecipes').click();
-    await expect(grid).toHaveCount(192);
+    await expect(grid).toHaveCount(144);
     const moreMs=Date.now()-start;
     await page.locator('#search').fill('규모검사용');
     await expect(grid).toHaveCount(96);
@@ -54,6 +54,6 @@ for (const size of [360,500]) {
     const photographed=page.locator('#recipes [data-id="3"]');
     await photographed.scrollIntoViewIfNeeded();
     await expect.poll(()=>photographed.locator('img').evaluate(image=>image.naturalWidth)).toBeGreaterThan(0);
-    await info.attach('scale-measurement',{body:JSON.stringify({size,moreMs,filtered:count,renderedFirst:96}),contentType:'application/json'});
+    await info.attach('scale-measurement',{body:JSON.stringify({size,moreMs,filtered:count,renderedFirst:48}),contentType:'application/json'});
   });
 }

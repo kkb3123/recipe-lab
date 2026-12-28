@@ -76,12 +76,17 @@ function draw(keepExpanded=false){initialResultsPending=false;chips('categories'
  positionRecipeResults(Boolean(q||ingredient||Number.isFinite(maxMinutes))||($('searchOptions').open && (Boolean(window.nutritionFilterActive?.())||Boolean(window.recipeExclusionsActive?.()))));
  let list=R.filter(r=>(window.recipeMeetsNutrition?.(r)??true)&&(window.recipeMeetsExclusions?.(r)??true)&&(country==='전체'||r.country===country)&&(type==='전체'||primaryCategoryById.get(r.id)===type)&&(chef==='전체'||r.chef===chef)&&(!favsOnly||favorites.includes(r.id))&&(!q||matchesRecipeQuery(r,q,compact))&&(!ingredient||(window.recipeIngredientMatches?.(r,ingredient) ?? r.ingredients.some(item=>searchKey(item.name).includes(searchKey(ingredient)))))&&(!Number.isFinite(maxMinutes)||(Number.isFinite(r.time)&&r.time<=maxMinutes)));if($('sort').value==='quick')list.sort((a,b)=>a.time-b.time);if($('sort').value==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ko'));$('listTitle').textContent=(q||ingredient||Number.isFinite(maxMinutes))||window.nutritionFilterActive?.()||window.recipeExclusionsActive?.()?'검색 결과':favsOnly?'내 즐겨찾기':chef!=='전체'?chef+' 레시피':type!=='전체'?type:country==='전체'?'모든 레시피':country+' 레시피';$('count').textContent=list.length+'개의 레시피';
  $('empty').classList.toggle('hidden',list.length>0);
- if (keepExpanded!==true) visibleLimit=pageSize;
+ const unfiltered = !q && !ingredient && !Number.isFinite(maxMinutes) &&
+   !favsOnly && country==='전체' && type==='전체' && chef==='전체' &&
+   $('sort').value==='default' && !window.nutritionFilterActive?.() &&
+   !window.recipeExclusionsActive?.();
+ if (keepExpanded!==true) visibleLimit=unfiltered ? homePageSize : pageSize;
  matchedRecipes=list;
  renderRecipes();
 }
+const homePageSize=48;
 const pageSize=96;
-let visibleLimit=pageSize;
+let visibleLimit=homePageSize;
 let matchedRecipes=[];
 const recipeGrid=$('recipes');
 const moreRecipes=$('moreRecipes');
@@ -89,7 +94,7 @@ function renderRecipes(append=false){
  const shown=matchedRecipes.slice(0,visibleLimit);
  const offset=append?recipeGrid.childElementCount:0;
  if(!append) recipeGrid.replaceChildren();
- recipeGrid.insertAdjacentHTML('beforeend',shown.slice(offset).map(r=>`<article class="recipe" data-id="${r.id}"><div class="visual" data-photo="${r.id}"><span class="food-placeholder">${r.name}</span>${REVIEWED_PHOTOS[r.id]?'':''}<button class="heart ${favorites.includes(r.id)?'saved':''}" data-fav="${r.id}" aria-label="즐겨찾기">${favorites.includes(r.id)?'♥':'♡'}</button></div><div class="recipe-info" tabindex="0" role="button"><span class="tag">${r.country} · ${primaryCategoryById.get(r.id)}${r.chef?' · '+r.chef:''}</span><h3>${r.name}</h3>${r.recreation?'<small>가정용 재현</small>':''}${window.exclusionReviewNeeded?.(r)?'<small>제외 재료 확인 필요</small>':''}<p>⏱ ${r.time}분 · ${r.difficulty||'쉬운 가정식'}</p>${REVIEWED_PHOTOS[r.id]?.rights==='ai-generated'?'<small>AI 생성 참고 이미지</small>':''}</div></article>`).join(''));
+ recipeGrid.insertAdjacentHTML('beforeend',shown.slice(offset).map(r=>`<article class="recipe" data-id="${r.id}"><div class="visual" data-photo="${r.id}"><span class="food-placeholder">${r.name}</span><button class="heart ${favorites.includes(r.id)?'saved':''}" data-fav="${r.id}" aria-label="즐겨찾기">${favorites.includes(r.id)?'♥':'♡'}</button></div><div class="recipe-info" tabindex="0" role="button"><span class="tag">${r.country} · ${primaryCategoryById.get(r.id)}${r.chef?' · '+r.chef:''}</span><h3>${r.name}</h3>${r.recreation?'<small>가정용 재현</small>':''}${window.exclusionReviewNeeded?.(r)?'<small>제외 재료 확인 필요</small>':''}<p>⏱ ${r.time}분 · ${r.difficulty||'쉬운 가정식'}</p>${REVIEWED_PHOTOS[r.id]?.rights==='ai-generated'?'<small>AI 생성 참고 이미지</small>':''}</div></article>`).join(''));
  moreRecipes.hidden=shown.length>=matchedRecipes.length;
  loadPhotos(shown);
  if(append)recipeGrid.children[offset]?.querySelector('.recipe-info').focus({preventScroll:true});
@@ -117,7 +122,7 @@ function recipeQuantity(recipe,ingredient,portion){
 function recipePortion(recipe,portion){
  return recipe.baseServings===null?'방송 원본 분량':portion+'인분';
 }
-function detail(){let r=selected;$('detail').innerHTML=`<div class="detail-photo" data-photo="${r.id}"><span class="food-placeholder">${r.name}</span>${REVIEWED_PHOTOS[r.id]?'':''}</div><div class="detail-head"><span class="tag">${r.country} · ${primaryCategoryById.get(r.id)}${r.chef?' · '+r.chef:''}</span><h2>${r.name}</h2><div class="detail-meta">⏱ 약 ${r.time}분 · ${r.difficulty||'가정식 레시피'}</div></div><div class="detail-body"><a class="photo-credit" id="photoCredit" target="_blank" rel="noopener"></a><div class="portion"><b>인분 조절</b><button id="minus" ${r.baseServings===null?'disabled':''}>−</button><strong>${recipePortion(r,servings)}</strong><button id="plus" ${r.baseServings===null?'disabled':''}>+</button></div><h3>준비 재료</h3>${r.ingredients.map(x=>`<div class="ingredient"><span>${x.name}${x.optional?' (선택)':''}</span><b>${recipeQuantity(r,x,servings)}</b></div>`).join('')}<details id="allergenDetails"><summary>재료·알레르기 정보</summary><div id="allergenDetailsList"></div></details><details id="recipeNutrition"><summary>영양정보</summary>
+function detail(){let r=selected;$('detail').innerHTML=`<div class="detail-photo" data-photo="${r.id}"><span class="food-placeholder">${r.name}</span></div><div class="detail-head"><span class="tag">${r.country} · ${primaryCategoryById.get(r.id)}${r.chef?' · '+r.chef:''}</span><h2>${r.name}</h2><div class="detail-meta">⏱ 약 ${r.time}분 · ${r.difficulty||'가정식 레시피'}</div></div><div class="detail-body"><a class="photo-credit" id="photoCredit" target="_blank" rel="noopener"></a><div class="portion"><b>인분 조절</b><button id="minus" ${r.baseServings===null?'disabled':''}>−</button><strong>${recipePortion(r,servings)}</strong><button id="plus" ${r.baseServings===null?'disabled':''}>+</button></div><h3>준비 재료</h3>${r.ingredients.map(x=>`<div class="ingredient"><span>${x.name}${x.optional?' (선택)':''}</span><b>${recipeQuantity(r,x,servings)}</b></div>`).join('')}<details id="allergenDetails"><summary>재료·알레르기 정보</summary><div id="allergenDetailsList"></div></details><details id="recipeNutrition"><summary>영양정보</summary>
 <label for="recipeNutritionScope">영양정보 기준</label>
 <select id="recipeNutritionScope" ${r.baseServings===null?'disabled':''}><option value="serving">1인분</option><option value="total">전체 조리량</option></select>
 <p>추정치이며 제품과 조리법에 따라 달라집니다. 부분 계산은 확인된 재료만 합산합니다.</p>

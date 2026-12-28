@@ -154,47 +154,47 @@
     "ingredients": [
       {
         "name": "밀떡",
-        "amount": 500.0,
+        "amount": 500,
         "unit": "g"
       },
       {
         "name": "어묵",
-        "amount": 4.0,
+        "amount": 4,
         "unit": "장"
       },
       {
         "name": "대파",
-        "amount": 1.0,
+        "amount": 1,
         "unit": "대"
       },
       {
         "name": "물",
-        "amount": 600.0,
+        "amount": 600,
         "unit": "ml"
       },
       {
         "name": "고춧가루",
-        "amount": 4.0,
+        "amount": 4,
         "unit": "큰술"
       },
       {
         "name": "설탕",
-        "amount": 4.0,
+        "amount": 4,
         "unit": "큰술"
       },
       {
         "name": "진간장",
-        "amount": 2.0,
+        "amount": 2,
         "unit": "큰술"
       },
       {
         "name": "굴소스",
-        "amount": 2.0,
+        "amount": 2,
         "unit": "큰술"
       },
       {
         "name": "고추장",
-        "amount": 2.0,
+        "amount": 2,
         "unit": "큰술"
       },
       {
@@ -209,7 +209,7 @@
       },
       {
         "name": "식용유",
-        "amount": 1.0,
+        "amount": 1,
         "unit": "큰술"
       }
     ],
@@ -239,27 +239,27 @@
     "ingredients": [
       {
         "name": "신김치",
-        "amount": 600.0,
+        "amount": 600,
         "unit": "g"
       },
       {
         "name": "돼지 앞다리살",
-        "amount": 300.0,
+        "amount": 300,
         "unit": "g"
       },
       {
         "name": "김칫국물",
-        "amount": 100.0,
+        "amount": 100,
         "unit": "ml"
       },
       {
         "name": "양파",
-        "amount": 1.0,
+        "amount": 1,
         "unit": "개"
       },
       {
         "name": "대파",
-        "amount": 1.0,
+        "amount": 1,
         "unit": "대"
       },
       {
@@ -269,27 +269,27 @@
       },
       {
         "name": "다진 마늘",
-        "amount": 1.0,
+        "amount": 1,
         "unit": "큰술"
       },
       {
         "name": "새우젓",
-        "amount": 1.0,
+        "amount": 1,
         "unit": "큰술"
       },
       {
         "name": "진간장",
-        "amount": 2.0,
+        "amount": 2,
         "unit": "큰술"
       },
       {
         "name": "고춧가루",
-        "amount": 2.0,
+        "amount": 2,
         "unit": "큰술"
       },
       {
         "name": "물",
-        "amount": 900.0,
+        "amount": 900,
         "unit": "ml"
       }
     ],
@@ -320,12 +320,12 @@
     "ingredients": [
       {
         "name": "된장",
-        "amount": 3.0,
+        "amount": 3,
         "unit": "큰술"
       },
       {
         "name": "물",
-        "amount": 700.0,
+        "amount": 700,
         "unit": "ml"
       },
       {
@@ -345,12 +345,12 @@
       },
       {
         "name": "대파",
-        "amount": 1.0,
+        "amount": 1,
         "unit": "대"
       },
       {
         "name": "다진 마늘",
-        "amount": 1.0,
+        "amount": 1,
         "unit": "큰술"
       }
     ],
@@ -529,5 +529,85 @@
     "sourceUrl": "https://www.youtube.com/watch?v=SRLWoE9jyAs",
     "sourceTitle": "KBS 편스토랑 공식 레시피 모음",
     "sourceNote": "방송에 공개된 류수영 부대찌개를 참고한 가정용 구성입니다. 계량과 조리 순서는 공식 원본으로 확인되지 않았습니다."
+  },
+  {
+    "id": 48,
+    "name": "두부조림",
+    "country": "한식",
+    "type": "반찬",
+    "emoji": "🍲",
+    "time": 25,
+    "ingredients": [
+      {
+        "name": "두부",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "name": "양파",
+        "amount": 1,
+        "unit": "개"
+      },
+      {
+        "name": "대파",
+        "amount": 1,
+        "unit": "대"
+      },
+      {
+        "name": "청양고추",
+        "amount": 2,
+        "unit": "개"
+      },
+      {
+        "name": "진간장",
+        "amount": 2,
+        "unit": "큰술"
+      },
+      {
+        "name": "굴소스",
+        "amount": 2,
+        "unit": "큰술"
+      },
+      {
+        "name": "고춧가루",
+        "amount": 1,
+        "unit": "큰술"
+      },
+      {
+        "name": "다진 마늘",
+        "amount": 0.5,
+        "unit": "큰술"
+      },
+      {
+        "name": "설탕",
+        "amount": 0.5,
+        "unit": "큰술"
+      },
+      {
+        "name": "물",
+        "amount": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "식용유",
+        "amount": 1,
+        "unit": "큰술"
+      }
+    ],
+    "steps": [
+      "두부는 도톰하게 썰고 채소는 손질한다.",
+      "팬에 기름을 두르고 양파·대파를 볶는다.",
+      "간장·굴소스·고춧가루·마늘·설탕·물을 넣고 끓인다.",
+      "두부를 넣고 중약불에서 양념이 배도록 조린 뒤 고추를 넣어 마무리한다."
+    ],
+    "prep": [
+      "두부와 채소를 썬다."
+    ],
+    "tip": "조리는 동안 두부를 자주 뒤집지 않는다.",
+    "chef": "류수영",
+    "baseServings": 2,
+    "sourceUrl": "https://www.youtube.com/watch?v=z3CGHbldQYI",
+    "sourceTitle": "공개 조리 참고 영상",
+    "sourceNote": "공개된 요리 정보를 바탕으로 가정용으로 정리한 안내입니다. 원본 방송의 공식 계량으로 확인되지 않은 항목이 있을 수 있습니다."
   }
 ]

@@ -1,0 +1,115 @@
+{
+  "items": [
+    {
+      "action": "correct",
+      "category": "조림 요리",
+      "photo": {
+        "url": "assets/recipe-48.webp",
+        "thumbnail": "assets/recipe-48.webp",
+        "credit": "AI 생성 참고 이미지 · OpenAI ImageGen",
+        "source": "https://github.com/kkb3123/recipe-lab/blob/main/docs/recipe-photo-queue.md#ai-보완-45-49-75-78",
+        "rights": "ai-generated",
+        "license": "프로젝트 생성 이미지"
+      },
+      "sourceType": "official-post",
+      "servingsStatus": "not-stated",
+      "conversionNote": "기준 인분 미기재. 두부 1모(350g)와 원문의 숟가락·회전 계량을 유지했습니다. 전체 조리 시간은 예상입니다.",
+      "beforeHash": "382effd6b679f35c622555f60245ed9b22c1852e66ac27d64fb4f69bc5942e64",
+      "recipe": {
+        "id": 48,
+        "name": "두부조림",
+        "country": "한식",
+        "type": "반찬",
+        "emoji": "🍲",
+        "time": 25,
+        "ingredients": [
+          {
+            "name": "두부",
+            "amount": 350,
+            "unit": "g"
+          },
+          {
+            "name": "양파",
+            "amount": 1,
+            "unit": "개"
+          },
+          {
+            "name": "대파",
+            "amount": 1,
+            "unit": "대"
+          },
+          {
+            "name": "청양고추",
+            "amount": 1,
+            "unit": "개"
+          },
+          {
+            "name": "홍고추",
+            "amount": 1,
+            "unit": "개"
+          },
+          {
+            "name": "진간장",
+            "amount": 2,
+            "unit": "큰술"
+          },
+          {
+            "name": "굴소스",
+            "amount": 2,
+            "unit": "큰술"
+          },
+          {
+            "name": "고춧가루",
+            "amount": 1,
+            "unit": "큰술"
+          },
+          {
+            "name": "다진 마늘",
+            "amount": 0.5,
+            "unit": "큰술"
+          },
+          {
+            "name": "설탕",
+            "amount": 0.5,
+            "unit": "큰술"
+          },
+          {
+            "name": "후추",
+            "amount": 20,
+            "unit": "바퀴"
+          },
+          {
+            "name": "물",
+            "amount": 200,
+            "unit": "ml"
+          },
+          {
+            "name": "식용유",
+            "amount": 2,
+            "unit": "바퀴"
+          }
+        ],
+        "steps": [
+          "예열한 팬에서 대파와 양파를 강불로 굽습니다. 뒤적이지 않습니다.",
+          "채소가 거뭇해지면 식용유를 크게 두 바퀴 두른 뒤 다진 마늘과 설탕을 넣어 볶습니다.",
+          "채소가 숨이 죽으면 한쪽에 모으고 불을 끕니다. 빈 곳에 진간장과 굴소스를 넣어 잔열로 끓입니다.",
+          "채소에 고춧가루를 뿌리고 불을 켜서 강불로 1분 볶습니다. 타지 않게 주의합니다.",
+          "불을 끄고 두부와 물 200ml를 넣습니다. 두부를 아래에 깔고 채소는 위에 얹은 다음 강불로 끓입니다.",
+          "물이 끓으면 후추를 뿌립니다. 뚜껑을 닫고 약불로 10분 조리하면서 중간에 국물 상태를 확인합니다.",
+          "국물이 자작하게 남으면 청양고추와 홍고추를 고명으로 올립니다."
+        ],
+        "prep": [
+          "키친타월로 두부의 물기를 최대한 제거하고 여덟 조각으로 자릅니다.",
+          "대파는 송송 썰고 양파는 얇게 채 썹니다. 청양고추와 홍고추는 어슷 썹니다."
+        ],
+        "tip": "고춧가루를 볶을 때 타지 않도록 살피고, 두부를 넣을 때는 불을 잠시 끕니다.",
+        "chef": "류수영",
+        "baseServings": null,
+        "sourceUrl": "https://pbbs.kbs.co.kr/clip/read.html?bbs_id=T2019-0286-04-296340&id=1369663&post_no=1675",
+        "sourceTitle": "KBS 편스토랑 227회 공식 레시피",
+        "sourceNote": "기준 인분 미기재. 두부 1모(350g)와 원문의 숟가락·회전 계량을 유지했습니다. 전체 조리 시간은 예상입니다.",
+        "difficulty": "보통"
+      }
+    }
+  ]
+}

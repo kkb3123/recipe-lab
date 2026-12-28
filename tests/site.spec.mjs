@@ -19,7 +19,7 @@ test('lists all recipes, searches, and filters by cuisine and chef', async ({ pa
   await page.keyboard.press('Escape');
   await expect(page.locator('#modal')).not.toHaveClass(/open/);
   const cards = page.locator('#recipes .recipe');
-  await expect(cards).toHaveCount(96);
+  await expect(cards).toHaveCount(48);
   await expect(page.locator('#count')).toHaveText('98개의 레시피');
   await page.locator('#search').fill('갈배제육볶음');
   await expect(cards).toHaveCount(1);
