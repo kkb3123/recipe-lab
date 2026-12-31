@@ -9,20 +9,26 @@ const groups = lookup('fridgeResults');
 const search = lookup('fridgeSearch');
 const category = lookup('fridgeCategory');
 const status = lookup('fridgeStatus');
-const catalog = buildIngredientCatalog(R);
-const names = new Map(catalog.map(item => [item.id, item.name]));
+let catalog;
+let names;
+let selected = new Set();
 const queued = new Set();
-window.addEventListener('recipe-pantry-updated', () => {
-  try { selected = new Set(JSON.parse(localStorage.getItem(fridgeKey) || '[]')); } catch {}
-  if (dialog.open) { renderChoices(); renderResults(); }
-});
-let selected;
-try {
-  const stored = JSON.parse(localStorage.getItem(fridgeKey) || '[]');
-  selected = new Set(Array.isArray(stored) ? stored.filter(id => names.has(id)) : []);
-} catch {
-  selected = new Set();
+
+function refreshSelection() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(fridgeKey) || '[]');
+    selected = new Set(Array.isArray(stored) ? stored.filter(id => names.has(id)) : []);
+  } catch {
+    selected = new Set();
+  }
 }
+
+window.addEventListener('recipe-pantry-updated', () => {
+  if (!dialog.open) return;
+  refreshSelection();
+  renderChoices();
+  renderResults();
+});
 
 function button(label, action) {
   const element = document.createElement('button');
@@ -182,6 +188,11 @@ category.onchange = renderChoices;
 search.oninput = renderChoices;
 lookup('fridgeClear').onclick = () => { selected.clear(); save(); };
 lookup('openFridge').onclick = () => {
+  if (!catalog) {
+    catalog = buildIngredientCatalog(R);
+    names = new Map(catalog.map(item => [item.id, item.name]));
+  }
+  refreshSelection();
   renderChoices();
   renderResults();
   dialog.showModal();

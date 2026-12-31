@@ -3,7 +3,7 @@ import { compareNeeds, deductKnownStock, emptyQuantities, purchaseFromEntry, qua
 import { exportBackup, importBackup, shoppingKey, validateBackup, writeStorage } from './data-backup.js';
 
 const byId = id => document.getElementById(id);
-const catalog = new Map(buildIngredientCatalog(R).map(item => [item.id,item.name]));
+let catalog;
 const stockDialog = byId('pantryQuantities');
 const purchaseDialog = byId('pantryPurchases');
 const read = (key,fallback) => JSON.parse(localStorage.getItem(key) ?? JSON.stringify(fallback));
@@ -34,6 +34,7 @@ function setUnitOptions(id) {
 }
 
 function renderStock(editorId) {
+  catalog ??= new Map(buildIngredientCatalog(R).map(item => [item.id,item.name]));
   const current = state();
   const choose = byId('pantryIngredient');
   const search = ingredientId(byId('pantryIngredientSearch').value);

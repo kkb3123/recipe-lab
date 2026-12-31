@@ -71,3 +71,16 @@ test('adds missing original amounts and preserves legacy data and cooking-mode q
   await page.getByRole('button', { name: /장보기 목록에 담기/ }).click();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('recipeLabShoppingV13'))['물|ml'].label)).toBe('물 900 ml');
 });
+
+test('opens the fridge with the latest saved selection after the home has loaded', async ({page}) => {
+  await page.goto('/');
+  await expect(page.locator('#splash')).toBeHidden();
+  await page.evaluate(() => localStorage.setItem('recipeLabPantryV1', JSON.stringify(['두부'])));
+  await page.locator('#openFridge').click();
+  await expect(page.locator('#fridgePicked').getByRole('button',{name:'두부 삭제'})).toBeVisible();
+  await page.locator('#closeFridge').click();
+  await page.evaluate(() => localStorage.setItem('recipeLabPantryV1', JSON.stringify(['감자'])));
+  await page.locator('#openFridge').click();
+  await expect(page.locator('#fridgePicked').getByRole('button',{name:'감자 삭제'})).toBeVisible();
+  await expect(page.locator('#fridgePicked').getByRole('button',{name:'두부 삭제'})).toHaveCount(0);
+});
