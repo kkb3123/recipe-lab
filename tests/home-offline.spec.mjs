@@ -59,6 +59,12 @@ test('loads the app offline with saved favorites, shopping and independent cooki
     await expect(page.locator('#recipes article')).toHaveCount(1);
     await page.locator('.quick-links [data-action="shopping"]').click();
     await expect(page.locator('#v13Panel input[type="checkbox"]').first()).toBeChecked();
+    await page.locator('#v13Close').click();
+    await page.locator('#openMealPlan').click();
+    await page.locator('#mealAuto').click();
+    await expect(page.locator('#autoPlan')).toBeVisible();
+    await page.locator('#apClose').click();
+    await page.locator('#closeMealPlan').click();
     await context.setOffline(false);
     await page.reload();
     await expect(page.locator('#homeRecipeCount')).toBeVisible();

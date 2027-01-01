@@ -64,3 +64,22 @@ test('planner fits narrow screens and has no checkout',async({page})=>{
   }
   expect(await page.locator('#autoPlan iframe,#autoPlan form,#autoPlan a').count()).toBe(0);
 });
+
+test('loads the planner only on demand and keeps one dialog when opened again', async ({page}) => {
+  const modules = [];
+  page.on('request', request => {
+    if (new URL(request.url()).pathname === '/auto-plan.js') modules.push(request.url());
+  });
+  await page.goto('/');
+  await page.locator('#openMealPlan').click();
+  await expect(page.locator('#mealPlan')).toBeVisible();
+  expect(modules).toHaveLength(0);
+  await expect(page.locator('#autoPlan')).toHaveCount(0);
+  await page.locator('#mealAuto').click();
+  await expect(page.locator('#autoPlan')).toBeVisible();
+  await page.locator('#apClose').click();
+  await page.locator('#mealAuto').click();
+  await expect(page.locator('#autoPlan')).toBeVisible();
+  await expect(page.locator('#autoPlan')).toHaveCount(1);
+  expect(modules).toHaveLength(1);
+});

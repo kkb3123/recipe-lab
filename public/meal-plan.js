@@ -241,9 +241,9 @@ $meal('mealNutritionReview').onclick = () => {
   }
 };
 
-import { installAutoPlan } from './auto-plan.js';
-
-const autoPlan = installAutoPlan({
+let autoPlan;
+let loadingAutoPlan = false;
+const plannerOptions = {
   recipes:R,
   get storage(){ return localStorage; },
   edit() {
@@ -257,10 +257,32 @@ const autoPlan = installAutoPlan({
     modal.scrollTop=0;
     message(count+'끼를 저장했어요. 다른 주의 메뉴는 다음 주에서 확인해 주세요.');
   }
-});
-$meal('mealAuto').onclick=()=>{
+};
+
+async function openAutoPlan(date, trigger) {
+  if (loadingAutoPlan || $meal('autoPlan')?.open) return;
+  loadingAutoPlan = true;
+  trigger.setAttribute('aria-busy', 'true');
+  try {
+    if (!autoPlan) {
+      const { installAutoPlan } = await import('./auto-plan.js');
+      autoPlan = installAutoPlan(plannerOptions);
+    }
+    if (trigger.closest('dialog').open) autoPlan(date);
+  } catch {
+    const status = trigger.id === 'mealAuto' ? message : text => {
+      $meal('fridgeStatus').textContent = text;
+    };
+    status('식단 추천을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
+  } finally {
+    loadingAutoPlan = false;
+    trigger.removeAttribute('aria-busy');
+  }
+}
+
+$meal('mealAuto').onclick=({currentTarget})=>{
   if (!$meal('mealEditor').hidden) return message('편집 중인 끼니를 저장하거나 취소해 주세요.');
   if (String(plan.family)!==$meal('mealFamily').value) return message('변경한 가족 인분을 먼저 저장해 주세요.');
-  autoPlan($meal('mealDate').value||today());
+  openAutoPlan($meal('mealDate').value||today(),currentTarget);
 };
-$meal('fridgeAuto').onclick=()=>autoPlan(modal.open ? $meal('mealDate').value : today());
+$meal('fridgeAuto').onclick=({currentTarget})=>openAutoPlan(modal.open ? $meal('mealDate').value : today(),currentTarget);
