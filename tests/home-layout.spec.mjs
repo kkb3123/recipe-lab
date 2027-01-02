@@ -20,3 +20,25 @@ test('keeps recipe discovery and household shortcuts accessible by keyboard', as
   await shortcuts.getByRole('button',{name:'즐겨찾기',exact:true}).click();
   await expect(page.locator('#listTitle')).toHaveText('내 즐겨찾기');
 });
+
+test('keeps an immediate search when the initial list is still scheduled', async ({page}) => {
+  await page.addInitScript(() => {
+    const realIdle = window.requestIdleCallback;
+    window.requestIdleCallback = (callback, options) => {
+      if (callback.name === 'initialResults') {
+        window.releaseInitialResults = callback;
+        return 0;
+      }
+      return realIdle(callback, options);
+    };
+  });
+  await page.goto('/');
+  await expect.poll(() => page.evaluate(() => Boolean(window.releaseInitialResults))).toBe(true);
+  await page.locator('#search').fill('김치우동');
+  const cards = page.locator('#recipes article');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toHaveAttribute('data-id','1');
+  await page.evaluate(() => window.releaseInitialResults());
+  await expect(cards).toHaveCount(1);
+  await expect(page.locator('#listTitle')).toHaveText('검색 결과');
+});

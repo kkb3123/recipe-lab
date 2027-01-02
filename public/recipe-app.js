@@ -176,10 +176,15 @@ $('search').form.onsubmit=event=>{
  if($('search').value.trim()) $('search').form.scrollIntoView({block:'start'});
 };
 $('sort').onchange=draw;$('close').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-// Paint the featured home cards before building the off-screen recipe list.
-const initialResults=()=>{if(initialResultsPending)draw();};
-if('requestIdleCallback' in window)requestIdleCallback(initialResults,{timeout:180});
-else requestAnimationFrame(()=>setTimeout(initialResults,0));
+// Yield a paint before the initial off-screen list. User input still draws immediately.
+const initialResults = () => { if (initialResultsPending) draw(); };
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => {
+    if (!initialResultsPending) return;
+    if ('requestIdleCallback' in window) requestIdleCallback(initialResults, {timeout: 180});
+    else setTimeout(initialResults, 0);
+  });
+});
 function positionRecipeResults(searching){
  const discovery=$('recipeDiscovery'), results=$('recipeResults');
  if(searching && discovery.previousElementSibling!==results) discovery.before(results);
